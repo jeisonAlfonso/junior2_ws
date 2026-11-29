@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<!-- Electronica interior: bateria, driver, potencia, control, computador y fuente.
+     Archivo generado por tools/build.py a partir de tools/piezas.py (medidas de la
+     Especificacion Rev A y masas del Diseno CAD v1). Si cambias una cota, cambiala en
+     piezas.py y vuelve a correr build.py: asi la malla, la masa y la inercia quedan iguales. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="robot_electronica">
+    <!-- R-15 · Cuna de bateria (interior 200x140x90) · 0.38 kg -->
+    <xacro:pieza nombre="r15_cuna_bateria"
+                 padre="base_link"
+                 xyz="-0.16 0 0.0188"
+                 rpy="0 0 0"
+                 malla="robot/r15_cuna_bateria.stl"
+                 color="aluminio"
+                 masa="0.38"
+                 com="0 0 -0.0139314"
+                 ixx="0.00149266" ixy="0" ixz="0" iyy="0.00236106" iyz="0" izz="0.0031587">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-15P · Bateria 7S5P · 3.1 kg -->
+    <xacro:pieza nombre="bateria_link"
+                 padre="base_link"
+                 xyz="-0.16 0 0.0145"
+                 rpy="0 0 0"
+                 malla="robot/bateria.stl"
+                 color="azul"
+                 masa="3.1"
+                 com="0 0 0"
+                 ixx="0.00506979" ixy="0" ixz="0" iyy="0.0100233" iyz="0" izz="0.0117865">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-02 · Driver ZLAC8015D · 0.6 kg -->
+    <xacro:pieza nombre="driver_ruedas_link"
+                 padre="base_link"
+                 xyz="0 0 -0.0045"
+                 rpy="0 0 0"
+                 malla="robot/driver_ruedas.stl"
+                 color="gris_oscuro"
+                 masa="0.6"
+                 com="0 0 0"
+                 ixx="0.00172125" ixy="0" ixz="0" iyy="0.0006525" iyz="0" izz="0.00217125">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-16B · Placa de electronica de potencia · 0.048 kg -->
+    <xacro:pieza nombre="r16b_placa_potencia"
+                 padre="base_link"
+                 xyz="-0.175 -0.16 -0.0262"
+                 rpy="0 0 0"
+                 malla="robot/r16b_placa_potencia.stl"
+                 color="aluminio"
+                 masa="0.048"
+                 com="0 0 -5e-05"
+                 ixx="2.5609e-05" ixy="0" ixz="0" iyy="9.0009e-05" iyz="0" izz="0.0001156">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-18P · Caja de potencia: contactor, fusibles, BMS · 0.7 kg -->
+    <xacro:pieza nombre="caja_potencia_link"
+                 padre="base_link"
+                 xyz="-0.175 -0.16 0.0045"
+                 rpy="0 0 0"
+                 malla="robot/caja_potencia.stl"
+                 color="rojo_oscuro"
+                 masa="0.7"
+                 com="0 0 0"
+                 ixx="0.000583333" ixy="0" ixz="0" iyy="0.0015225" iyz="0" izz="0.00168583">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-16A · Placa de electronica de control · 0.06 kg -->
+    <xacro:pieza nombre="r16a_placa_control"
+                 padre="base_link"
+                 xyz="-0.175 0.16 -0.0262"
+                 rpy="0 0 0"
+                 malla="robot/r16a_placa_control.stl"
+                 color="aluminio"
+                 masa="0.06"
+                 com="0 0 -5e-05"
+                 ixx="5.00112e-05" ixy="0" ixz="0" iyy="0.000112511" iyz="0" izz="0.0001625">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-12P · Electronica de control (microcontrolador) · 0.4 kg -->
+    <xacro:pieza nombre="control_link"
+                 padre="base_link"
+                 xyz="-0.175 0.16 -0.0005"
+                 rpy="0 0 0"
+                 malla="robot/control.stl"
+                 color="verde"
+                 masa="0.4"
+                 com="0 0 0"
+                 ixx="0.000416667" ixy="0" ixz="0" iyy="0.000833333" iyz="0" izz="0.00108333">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-11 · Computador Jetson (reComputer) · 0.45 kg -->
+    <xacro:pieza nombre="computador_link"
+                 padre="base_link"
+                 xyz="0.28 0.167 0.003"
+                 rpy="0 0 0"
+                 malla="robot/computador.stl"
+                 color="gris_oscuro"
+                 masa="0.45"
+                 com="0 0 0"
+                 ixx="0.000818437" ixy="0" ixz="0" iyy="0.000720938" iyz="0" izz="0.00126937">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-17 · Fuente DC-DC 12 V · 0.4 kg -->
+    <xacro:pieza nombre="fuente_12v_link"
+                 padre="base_link"
+                 xyz="0.28 -0.182 -0.0095"
+                 rpy="0 0 0"
+                 malla="robot/fuente_12v.stl"
+                 color="gris_oscuro"
+                 masa="0.4"
+                 com="0 0 0"
+                 ixx="0.000408333" ixy="0" ixz="0" iyy="0.000604167" iyz="0" izz="0.000930833">
+      <colision/>
+    </xacro:pieza>
+  </xacro:macro>
+</robot>

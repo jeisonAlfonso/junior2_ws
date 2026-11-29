@@ -1,0 +1,80 @@
+# ros_gz_bridge: que topicos pasan entre Gazebo y ROS 2.
+# Las ruedas, el brazo y la garra van por ros2_control (no necesitan puente).
+- ros_topic_name: clock
+  gz_topic_name: clock
+  ros_type_name: rosgraph_msgs/msg/Clock
+  gz_type_name: gz.msgs.Clock
+  direction: GZ_TO_ROS
+
+# LiDAR 2D (capa 2 de seguridad)
+- ros_topic_name: scan
+  gz_topic_name: scan
+  ros_type_name: sensor_msgs/msg/LaserScan
+  gz_type_name: gz.msgs.LaserScan
+  direction: GZ_TO_ROS
+
+# LiDAR 3D Mid-360 (nube de puntos) y su IMU
+- ros_topic_name: lidar3d/points
+  gz_topic_name: lidar3d/points
+  ros_type_name: sensor_msgs/msg/PointCloud2
+  gz_type_name: gz.msgs.PointCloudPacked
+  direction: GZ_TO_ROS
+- ros_topic_name: imu
+  gz_topic_name: imu
+  ros_type_name: sensor_msgs/msg/Imu
+  gz_type_name: gz.msgs.IMU
+  direction: GZ_TO_ROS
+
+# Camara de profundidad OAK-D Pro
+- ros_topic_name: camara/image
+  gz_topic_name: camara/image
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+- ros_topic_name: camara/depth_image
+  gz_topic_name: camara/depth_image
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+- ros_topic_name: camara/points
+  gz_topic_name: camara/points
+  ros_type_name: sensor_msgs/msg/PointCloud2
+  gz_type_name: gz.msgs.PointCloudPacked
+  direction: GZ_TO_ROS
+- ros_topic_name: camara/camera_info
+  gz_topic_name: camara/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS
+
+# Canasta lanzadora
+- ros_topic_name: canasta/joint_states
+  gz_topic_name: /canasta/joint_states
+  ros_type_name: sensor_msgs/msg/JointState
+  gz_type_name: gz.msgs.Model
+  direction: GZ_TO_ROS
+- ros_topic_name: canasta/torreta/cmd_pos
+  gz_topic_name: /canasta/torreta/cmd_pos
+  ros_type_name: std_msgs/msg/Float64
+  gz_type_name: gz.msgs.Double
+  direction: ROS_TO_GZ
+- ros_topic_name: canasta/volante_izq/cmd_vel
+  gz_topic_name: /canasta/volante_izq/cmd_vel
+  ros_type_name: std_msgs/msg/Float64
+  gz_type_name: gz.msgs.Double
+  direction: ROS_TO_GZ
+- ros_topic_name: canasta/volante_der/cmd_vel
+  gz_topic_name: /canasta/volante_der/cmd_vel
+  ros_type_name: std_msgs/msg/Float64
+  gz_type_name: gz.msgs.Double
+  direction: ROS_TO_GZ
+- ros_topic_name: canasta/camara/image
+  gz_topic_name: canasta/camara/image
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+- ros_topic_name: canasta/camara/camera_info
+  gz_topic_name: canasta/camara/camera_info
+  ros_type_name: sensor_msgs/msg/CameraInfo
+  gz_type_name: gz.msgs.CameraInfo
+  direction: GZ_TO_ROS

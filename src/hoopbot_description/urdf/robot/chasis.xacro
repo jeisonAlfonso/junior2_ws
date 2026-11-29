@@ -1,0 +1,429 @@
+<?xml version="1.0"?>
+<!-- Chasis: bandeja, tapa, puente del brazo, parachoques, guardabarros, rodachines, acople y paros.
+     Archivo generado por tools/build.py a partir de tools/piezas.py (medidas de la
+     Especificacion Rev A y masas del Diseno CAD v1). Si cambias una cota, cambiala en
+     piezas.py y vuelve a correr build.py: asi la malla, la masa y la inercia quedan iguales. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="robot_chasis">
+    <!-- R-01 · Bandeja · 5.02 kg -->
+    <xacro:pieza nombre="base_link"
+                 padre="base_footprint"
+                 xyz="0 0 0.1"
+                 rpy="0 0 0"
+                 malla="robot/base.stl"
+                 color="aluminio"
+                 masa="5.02"
+                 com="-0.0013902 0 -0.00239662"
+                 ixx="0.163856" ixy="0" ixz="-0.00018217" iyy="0.283534" iyz="0" izz="0.434263">
+      <colision><collision><origin xyz="0 0 0.0225" rpy="0 0 0"/><geometry><box size="0.7 0.5 0.105"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- R-02 · Tapa · 2.61 kg -->
+    <xacro:pieza nombre="r02_tapa"
+                 padre="base_link"
+                 xyz="0 0 0.1075"
+                 rpy="0 0 0"
+                 malla="robot/r02_tapa.stl"
+                 color="gris_claro"
+                 masa="2.61"
+                 com="0.000276785 0 0.0174098"
+                 ixx="0.0702634" ixy="0" ixz="-1.01789e-05" iyy="0.128783" iyz="0" izz="0.196461">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.67 0.47 0.065"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- R-03 · Bloque de eje (aprox: mordaza sin detalle) · 0.51 kg -->
+    <xacro:pieza nombre="r03_bloque_eje_izq"
+                 padre="base_link"
+                 xyz="0 0.222 0"
+                 rpy="0 0 0"
+                 malla="robot/r03_bloque_eje_izq.stl"
+                 color="aluminio"
+                 masa="0.51"
+                 com="0 0 0"
+                 ixx="0.00023018" ixy="0" ixz="0" iyy="0.00039593" iyz="0" izz="0.00037825">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-03 · Bloque de eje (aprox: mordaza sin detalle) · 0.51 kg -->
+    <xacro:pieza nombre="r03_bloque_eje_der"
+                 padre="base_link"
+                 xyz="0 -0.222 0"
+                 rpy="0 0 0"
+                 malla="robot/r03_bloque_eje_der.stl"
+                 color="aluminio"
+                 masa="0.51"
+                 com="0 0 0"
+                 ixx="0.00023018" ixy="0" ixz="0" iyy="0.00039593" iyz="0" izz="0.00037825">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-04 · Puente del brazo · 0.94 kg -->
+    <xacro:pieza nombre="r04_puente_brazo"
+                 padre="base_link"
+                 xyz="0.14 0 0.0555"
+                 rpy="0 0 0"
+                 malla="robot/r04_puente_brazo.stl"
+                 color="aluminio"
+                 masa="0.94"
+                 com="0 0 0.0204383"
+                 ixx="0.005366" ixy="0" ixz="0" iyy="0.00616528" iyz="0" izz="0.0060405">
+      <colision/>
+    </xacro:pieza>
+    <!-- A-14 · Silla del actuador J1 · 0.21 kg -->
+    <xacro:pieza nombre="a14_silla_j1"
+                 padre="base_link"
+                 xyz="0.14 0 0.088"
+                 rpy="0 0 0"
+                 malla="robot/a14_silla_j1.stl"
+                 color="aluminio"
+                 masa="0.21"
+                 com="0 0 0"
+                 ixx="0.000367553" ixy="0" ixz="0" iyy="0.000307031" iyz="0" izz="0.000674024">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-05 · Calza de rodachin · 0.051 kg -->
+    <xacro:pieza nombre="r05_calza_rodachin_del"
+                 padre="base_link"
+                 xyz="0.245 0 -0.032"
+                 rpy="0 0 0"
+                 malla="robot/r05_calza_rodachin_del.stl"
+                 color="aluminio"
+                 masa="0.051"
+                 com="0 0 0"
+                 ixx="2.0893e-05" ixy="0" ixz="0" iyy="2.0893e-05" iyz="0" izz="4.165e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-21 · Rodachin doble D50 (colision: esfera sin friccion) · 0.25 kg -->
+    <xacro:pieza nombre="rodachin_del_link"
+                 padre="base_link"
+                 xyz="0.245 0 -0.074"
+                 rpy="0 0 0"
+                 malla="robot/rodachin_del.stl"
+                 color="negro"
+                 masa="0.25"
+                 com="0 0 0.0101101"
+                 ixx="0.000122412" ixy="0" ixz="0" iyy="0.000126189" iyz="0" izz="8.05647e-05">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.025"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- R-05 · Calza de rodachin · 0.051 kg -->
+    <xacro:pieza nombre="r05_calza_rodachin_tras"
+                 padre="base_link"
+                 xyz="-0.29 0 -0.032"
+                 rpy="0 0 0"
+                 malla="robot/r05_calza_rodachin_tras.stl"
+                 color="aluminio"
+                 masa="0.051"
+                 com="0 0 0"
+                 ixx="2.0893e-05" ixy="0" ixz="0" iyy="2.0893e-05" iyz="0" izz="4.165e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-21 · Rodachin doble D50 (colision: esfera sin friccion) · 0.25 kg -->
+    <xacro:pieza nombre="rodachin_tras_link"
+                 padre="base_link"
+                 xyz="-0.29 0 -0.074"
+                 rpy="0 0 0"
+                 malla="robot/rodachin_tras.stl"
+                 color="negro"
+                 masa="0.25"
+                 com="0 0 0.0101101"
+                 ixx="0.000122412" ixy="0" ixz="0" iyy="0.000126189" iyz="0" izz="8.05647e-05">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><sphere radius="0.025"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- R-06 · Barra de parachoques 20x20x2 · 0.21 kg -->
+    <xacro:pieza nombre="r06_barra_parachoques_del"
+                 padre="base_link"
+                 xyz="0.368 0 0.025"
+                 rpy="0 0 0"
+                 malla="robot/r06_barra_parachoques_del.stl"
+                 color="aluminio"
+                 masa="0.21"
+                 com="0 0 0"
+                 ixx="0.00511" ixy="0" ixz="0" iyy="1.4e-05" iyz="0" izz="0.00511">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-07 · Espuma de parachoques · 0.11 kg -->
+    <xacro:pieza nombre="r07_espuma_parachoques_del"
+                 padre="base_link"
+                 xyz="0.3905 0 0.025"
+                 rpy="0 0 0"
+                 malla="robot/r07_espuma_parachoques_del.stl"
+                 color="amarillo"
+                 masa="0.11"
+                 com="0 0 0"
+                 ixx="0.00273167" ixy="0" ixz="0" iyy="6.43958e-05" iyz="0" izz="0.00267873">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.025 0.54 0.08"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- R-08 · Casquillo de guia (POM) · 0.002 kg -->
+    <xacro:pieza nombre="r08_casquillo_del_der"
+                 padre="base_link"
+                 xyz="0.354 -0.2 0.025"
+                 rpy="0 0 0"
+                 malla="robot/r08_casquillo_del_der.stl"
+                 color="blanco"
+                 masa="0.002"
+                 com="0 0 0"
+                 ixx="5.19165e-08" ixy="0" ixz="0" iyy="3.66249e-08" iyz="0" izz="3.66249e-08">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-08 · Casquillo de guia (POM) · 0.002 kg -->
+    <xacro:pieza nombre="r08_casquillo_del_izq"
+                 padre="base_link"
+                 xyz="0.354 0.2 0.025"
+                 rpy="0 0 0"
+                 malla="robot/r08_casquillo_del_izq.stl"
+                 color="blanco"
+                 masa="0.002"
+                 com="0 0 0"
+                 ixx="5.19165e-08" ixy="0" ixz="0" iyy="3.66249e-08" iyz="0" izz="3.66249e-08">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-06 · Barra de parachoques 20x20x2 · 0.21 kg -->
+    <xacro:pieza nombre="r06_barra_parachoques_tras"
+                 padre="base_link"
+                 xyz="-0.368 0 0.025"
+                 rpy="0 0 0"
+                 malla="robot/r06_barra_parachoques_tras.stl"
+                 color="aluminio"
+                 masa="0.21"
+                 com="0 0 0"
+                 ixx="0.00511" ixy="0" ixz="0" iyy="1.4e-05" iyz="0" izz="0.00511">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-07 · Espuma de parachoques · 0.11 kg -->
+    <xacro:pieza nombre="r07_espuma_parachoques_tras"
+                 padre="base_link"
+                 xyz="-0.3905 0 0.025"
+                 rpy="0 0 0"
+                 malla="robot/r07_espuma_parachoques_tras.stl"
+                 color="amarillo"
+                 masa="0.11"
+                 com="0 0 0"
+                 ixx="0.00273167" ixy="0" ixz="0" iyy="6.43958e-05" iyz="0" izz="0.00267873">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.025 0.54 0.08"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- R-08 · Casquillo de guia (POM) · 0.002 kg -->
+    <xacro:pieza nombre="r08_casquillo_tras_der"
+                 padre="base_link"
+                 xyz="-0.354 -0.2 0.025"
+                 rpy="0 0 0"
+                 malla="robot/r08_casquillo_tras_der.stl"
+                 color="blanco"
+                 masa="0.002"
+                 com="0 0 0"
+                 ixx="5.19165e-08" ixy="0" ixz="0" iyy="3.66249e-08" iyz="0" izz="3.66249e-08">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-08 · Casquillo de guia (POM) · 0.002 kg -->
+    <xacro:pieza nombre="r08_casquillo_tras_izq"
+                 padre="base_link"
+                 xyz="-0.354 0.2 0.025"
+                 rpy="0 0 0"
+                 malla="robot/r08_casquillo_tras_izq.stl"
+                 color="blanco"
+                 masa="0.002"
+                 com="0 0 0"
+                 ixx="5.19165e-08" ixy="0" ixz="0" iyy="3.66249e-08" iyz="0" izz="3.66249e-08">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-09 · Guardabarros · 0.19 kg -->
+    <xacro:pieza nombre="r09_guardabarros_izq"
+                 padre="base_link"
+                 xyz="0 0.2862 0.0818"
+                 rpy="0 0 0"
+                 malla="robot/r09_guardabarros_izq.stl"
+                 color="negro"
+                 masa="0.19"
+                 com="0 5e-05 0.0109144"
+                 ixx="0.000264845" ixy="0" ixz="0" iyy="0.00115335" iyz="0" izz="0.00125216">
+      <colision><collision><origin xyz="0 5e-05 0.03095" rpy="0 0 0"/><geometry><box size="0.26 0.0725 0.0015"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- R-09 · Guardabarros · 0.19 kg -->
+    <xacro:pieza nombre="r09_guardabarros_der"
+                 padre="base_link"
+                 xyz="0 -0.2862 0.0818"
+                 rpy="0 0 0"
+                 malla="robot/r09_guardabarros_der.stl"
+                 color="negro"
+                 masa="0.19"
+                 com="0 -5e-05 0.0109144"
+                 ixx="0.000264845" ixy="0" ixz="0" iyy="0.00115335" iyz="0" izz="0.00125216">
+      <colision><collision><origin xyz="0 -5e-05 0.03095" rpy="0 0 0"/><geometry><box size="0.26 0.0725 0.0015"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-19 · Hongo de paro (arriba) · 0.12 kg -->
+    <xacro:pieza nombre="paro_arriba_link"
+                 padre="base_link"
+                 xyz="0.27 0.19 0.1585"
+                 rpy="0 0 0"
+                 malla="robot/paro_arriba.stl"
+                 color="rojo"
+                 masa="0.12"
+                 com="0 0 0.000936107"
+                 ixx="2.91539e-05" ixy="0" ixz="0" iyy="2.91539e-05" iyz="0" izz="2.25259e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-19 · Hongo de paro (pared izquierda) · 0.12 kg -->
+    <xacro:pieza nombre="paro_lateral_link"
+                 padre="base_link"
+                 xyz="-0.3 0.2685 0.035"
+                 rpy="0 0 0"
+                 malla="robot/paro_lateral.stl"
+                 color="rojo"
+                 masa="0.12"
+                 com="0 0.000936107 0"
+                 ixx="2.91539e-05" ixy="0" ixz="0" iyy="2.25259e-05" iyz="0" izz="2.91539e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-24 · Baliza con zumbador (posicion aprox) · 0.06 kg -->
+    <xacro:pieza nombre="baliza_link"
+                 padre="base_link"
+                 xyz="-0.2 -0.15 0.165"
+                 rpy="0 0 0"
+                 malla="robot/baliza.stl"
+                 color="ambar"
+                 masa="0.06"
+                 com="0 0 0"
+                 ixx="1.84904e-05" ixy="0" ixz="0" iyy="1.84904e-05" iyz="0" izz="1.19807e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-17 · Receptaculo de cono (POM) · 0.02 kg -->
+    <xacro:pieza nombre="r17_receptaculo_tras_der"
+                 padre="base_link"
+                 xyz="-0.305 -0.18 0.146"
+                 rpy="0 0 0"
+                 malla="robot/r17_receptaculo_tras_der.stl"
+                 color="blanco"
+                 masa="0.02"
+                 com="0 0 0"
+                 ixx="2.55628e-06" ixy="0" ixz="0" iyy="2.55628e-06" iyz="0" izz="4.63255e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-18 · Refuerzo de receptaculo · 0.013 kg -->
+    <xacro:pieza nombre="r18_refuerzo_tras_der"
+                 padre="base_link"
+                 xyz="-0.305 -0.18 0.1365"
+                 rpy="0 0 0"
+                 malla="robot/r18_refuerzo_tras_der.stl"
+                 color="aluminio"
+                 masa="0.013"
+                 com="0 0 0"
+                 ixx="3.60761e-06" ixy="0" ixz="0" iyy="3.60761e-06" iyz="0" izz="7.19571e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-17 · Receptaculo de cono (POM) · 0.02 kg -->
+    <xacro:pieza nombre="r17_receptaculo_tras_izq"
+                 padre="base_link"
+                 xyz="-0.305 0.18 0.146"
+                 rpy="0 0 0"
+                 malla="robot/r17_receptaculo_tras_izq.stl"
+                 color="blanco"
+                 masa="0.02"
+                 com="0 0 0"
+                 ixx="2.55628e-06" ixy="0" ixz="0" iyy="2.55628e-06" iyz="0" izz="4.63255e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-18 · Refuerzo de receptaculo · 0.013 kg -->
+    <xacro:pieza nombre="r18_refuerzo_tras_izq"
+                 padre="base_link"
+                 xyz="-0.305 0.18 0.1365"
+                 rpy="0 0 0"
+                 malla="robot/r18_refuerzo_tras_izq.stl"
+                 color="aluminio"
+                 masa="0.013"
+                 com="0 0 0"
+                 ixx="3.60761e-06" ixy="0" ixz="0" iyy="3.60761e-06" iyz="0" izz="7.19571e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-17 · Receptaculo de cono (POM) · 0.02 kg -->
+    <xacro:pieza nombre="r17_receptaculo_del_der"
+                 padre="base_link"
+                 xyz="-0.025 -0.18 0.146"
+                 rpy="0 0 0"
+                 malla="robot/r17_receptaculo_del_der.stl"
+                 color="blanco"
+                 masa="0.02"
+                 com="0 0 0"
+                 ixx="2.55628e-06" ixy="0" ixz="0" iyy="2.55628e-06" iyz="0" izz="4.63255e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-18 · Refuerzo de receptaculo · 0.013 kg -->
+    <xacro:pieza nombre="r18_refuerzo_del_der"
+                 padre="base_link"
+                 xyz="-0.025 -0.18 0.1365"
+                 rpy="0 0 0"
+                 malla="robot/r18_refuerzo_del_der.stl"
+                 color="aluminio"
+                 masa="0.013"
+                 com="0 0 0"
+                 ixx="3.60761e-06" ixy="0" ixz="0" iyy="3.60761e-06" iyz="0" izz="7.19571e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-17 · Receptaculo de cono (POM) · 0.02 kg -->
+    <xacro:pieza nombre="r17_receptaculo_del_izq"
+                 padre="base_link"
+                 xyz="-0.025 0.18 0.146"
+                 rpy="0 0 0"
+                 malla="robot/r17_receptaculo_del_izq.stl"
+                 color="blanco"
+                 masa="0.02"
+                 com="0 0 0"
+                 ixx="2.55628e-06" ixy="0" ixz="0" iyy="2.55628e-06" iyz="0" izz="4.63255e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-18 · Refuerzo de receptaculo · 0.013 kg -->
+    <xacro:pieza nombre="r18_refuerzo_del_izq"
+                 padre="base_link"
+                 xyz="-0.025 0.18 0.1365"
+                 rpy="0 0 0"
+                 malla="robot/r18_refuerzo_del_izq.stl"
+                 color="aluminio"
+                 masa="0.013"
+                 com="0 0 0"
+                 ixx="3.60761e-06" ixy="0" ixz="0" iyy="3.60761e-06" iyz="0" izz="7.19571e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-19 · Gancho delantero de acople · 0.047 kg -->
+    <xacro:pieza nombre="r19_gancho_izq"
+                 padre="base_link"
+                 xyz="0.058 0.15 0.15"
+                 rpy="0 0 0"
+                 malla="robot/r19_gancho_izq.stl"
+                 color="acero"
+                 masa="0.047"
+                 com="0.0059026 0 -0.00187662"
+                 ixx="6.30624e-06" ixy="0" ixz="-1.53493e-06" iyy="8.96343e-06" iyz="0" izz="9.70719e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-23 · Cierre de palanca · 0.08 kg -->
+    <xacro:pieza nombre="cierre_palanca_izq"
+                 padre="base_link"
+                 xyz="-0.345 0.15 0.115"
+                 rpy="0 0 0"
+                 malla="robot/cierre_palanca_izq.stl"
+                 color="acero"
+                 masa="0.08"
+                 com="0 0 0"
+                 ixx="1.66667e-05" ixy="0" ixz="0" iyy="8.66667e-06" iyz="0" izz="1.33333e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-19 · Gancho delantero de acople · 0.047 kg -->
+    <xacro:pieza nombre="r19_gancho_der"
+                 padre="base_link"
+                 xyz="0.058 -0.15 0.15"
+                 rpy="0 0 0"
+                 malla="robot/r19_gancho_der.stl"
+                 color="acero"
+                 masa="0.047"
+                 com="0.0059026 0 -0.00187662"
+                 ixx="6.30624e-06" ixy="0" ixz="-1.53493e-06" iyy="8.96343e-06" iyz="0" izz="9.70719e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-23 · Cierre de palanca · 0.08 kg -->
+    <xacro:pieza nombre="cierre_palanca_der"
+                 padre="base_link"
+                 xyz="-0.345 -0.15 0.115"
+                 rpy="0 0 0"
+                 malla="robot/cierre_palanca_der.stl"
+                 color="acero"
+                 masa="0.08"
+                 com="0 0 0"
+                 ixx="1.66667e-05" ixy="0" ixz="0" iyy="8.66667e-06" iyz="0" izz="1.33333e-05">
+      <colision/>
+    </xacro:pieza>
+  </xacro:macro>
+</robot>

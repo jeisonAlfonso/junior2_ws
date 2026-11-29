@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<!-- Ruedas motrices ZLTECH ZLLG80ASM250 (D200 x 50).
+     Archivo generado por tools/build.py a partir de tools/piezas.py (medidas de la
+     Especificacion Rev A y masas del Diseno CAD v1). Si cambias una cota, cambiala en
+     piezas.py y vuelve a correr build.py: asi la malla, la masa y la inercia quedan iguales. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="robot_ruedas">
+    <!-- K-01 · Motor de rueda ZLLG80ASM250: llanta D200x50 · 1.4 kg -->
+    <xacro:pieza nombre="rueda_izq_link"
+                 padre="base_link"
+                 xyz="0 0.29 0"
+                 rpy="0 0 0"
+                 malla="robot/rueda_izq.stl"
+                 color="negro"
+                 masa="1.4"
+                 com="0 0 0"
+                 ixx="0.00602245" ixy="0" ixz="0" iyy="0.0114616" iyz="0" izz="0.00602245"
+                 tipo="continuous"
+                 eje="0 1 0"
+                 junta="rueda_izq_joint"
+                 esfuerzo="12" vel="52">
+      <colision><collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.1" length="0.05"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-01H · Cubo del motor de rueda y eje (aprox: el eje real es fijo) · 2.0 kg -->
+    <xacro:pieza nombre="cubo_rueda_izq"
+                 padre="rueda_izq_link"
+                 xyz="0 0 0"
+                 rpy="0 0 0"
+                 malla="robot/cubo_rueda_izq.stl"
+                 color="gris_oscuro"
+                 masa="2.0"
+                 com="0 -0.000391416 0"
+                 ixx="0.00305022" ixy="0" ixz="0" iyy="0.00534724" iyz="0" izz="0.00305022">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-01 · Motor de rueda ZLLG80ASM250: llanta D200x50 · 1.4 kg -->
+    <xacro:pieza nombre="rueda_der_link"
+                 padre="base_link"
+                 xyz="0 -0.29 0"
+                 rpy="0 0 0"
+                 malla="robot/rueda_der.stl"
+                 color="negro"
+                 masa="1.4"
+                 com="0 0 0"
+                 ixx="0.00602245" ixy="0" ixz="0" iyy="0.0114616" iyz="0" izz="0.00602245"
+                 tipo="continuous"
+                 eje="0 1 0"
+                 junta="rueda_der_joint"
+                 esfuerzo="12" vel="52">
+      <colision><collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.1" length="0.05"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-01H · Cubo del motor de rueda y eje (aprox: el eje real es fijo) · 2.0 kg -->
+    <xacro:pieza nombre="cubo_rueda_der"
+                 padre="rueda_der_link"
+                 xyz="0 0 0"
+                 rpy="0 0 0"
+                 malla="robot/cubo_rueda_der.stl"
+                 color="gris_oscuro"
+                 masa="2.0"
+                 com="0 0.000391416 0"
+                 ixx="0.00305022" ixy="0" ixz="0" iyy="0.00534724" iyz="0" izz="0.00305022">
+      <colision/>
+    </xacro:pieza>
+  </xacro:macro>
+</robot>

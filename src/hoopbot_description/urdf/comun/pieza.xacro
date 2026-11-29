@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!-- Macro "pieza": crea el link de una pieza (malla, colision e inercia) y el joint que la une a su padre.
+
+     nombre   nombre del link
+     padre    link al que va unida
+     xyz rpy  donde queda el marco de la pieza respecto al padre (m, rad)
+     malla    archivo STL dentro de meshes/ (ya esta en metros, escala 1)
+     color    uno de los materiales de materiales.xacro
+     masa     kg (del Diseno CAD v1)
+     com      centro de masa en el marco de la pieza (m)
+     ixx..izz inercia respecto al centro de masa (kg*m^2), calculada de la malla con esa masa
+     tipo     fixed (por defecto), revolute o continuous
+     eje, lim_inf, lim_sup, esfuerzo, vel   solo para juntas que se mueven
+     junta    nombre del joint; si va vacio se llama <nombre>_joint
+     colision bloque con cero o mas <collision> (primitivas simples para que Gazebo vaya rapido)
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="pieza"
+               params="nombre padre xyz rpy malla color masa com ixx ixy ixz iyy iyz izz
+                       tipo:=fixed eje:='0 0 1' lim_inf:=0 lim_sup:=0 esfuerzo:=0 vel:=0 junta:='' **colision">
+    <link name="${nombre}">
+      <visual>
+        <geometry>
+          <mesh filename="package://hoopbot_description/meshes/${malla}"/>
+        </geometry>
+        <material name="${color}"/>
+      </visual>
+      <xacro:insert_block name="colision"/>
+      <inertial>
+        <origin xyz="${com}" rpy="0 0 0"/>
+        <mass value="${masa}"/>
+        <inertia ixx="${ixx}" ixy="${ixy}" ixz="${ixz}" iyy="${iyy}" iyz="${iyz}" izz="${izz}"/>
+      </inertial>
+    </link>
+
+    <joint name="${junta if junta else nombre + '_joint'}" type="${tipo}">
+      <parent link="${padre}"/>
+      <child link="${nombre}"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <xacro:unless value="${tipo == 'fixed'}">
+        <axis xyz="${eje}"/>
+      </xacro:unless>
+      <xacro:if value="${tipo == 'revolute'}">
+        <limit lower="${lim_inf}" upper="${lim_sup}" effort="${esfuerzo}" velocity="${vel}"/>
+      </xacro:if>
+      <xacro:if value="${tipo == 'continuous'}">
+        <limit effort="${esfuerzo}" velocity="${vel}"/>
+      </xacro:if>
+    </joint>
+  </xacro:macro>
+</robot>

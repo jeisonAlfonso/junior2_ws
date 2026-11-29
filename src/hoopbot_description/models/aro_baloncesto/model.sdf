@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!-- Soporte con tablero y aro FIBA. Origen en el piso, en el centro de la linea de fondo;
+     X apunta hacia la cancha. Tablero a 1,20 m de la linea de fondo, aro a 3,05 m. -->
+<sdf version="1.9">
+  <model name="aro_baloncesto">
+    <static>true</static>
+    <link name="soporte">
+      <collision name="base"><pose>-1.6 0 0.3 0 0 0</pose><geometry><box><size>1.2 1.0 0.6</size></box></geometry></collision>
+      <visual name="base"><pose>-1.6 0 0.3 0 0 0</pose><geometry><box><size>1.2 1.0 0.6</size></box></geometry>
+        <material><ambient>0.1 0.15 0.35 1</ambient><diffuse>0.15 0.2 0.45 1</diffuse></material></visual>
+      <collision name="poste"><pose>-1.3 0 1.9 0 0 0</pose><geometry><box><size>0.2 0.2 3.2</size></box></geometry></collision>
+      <visual name="poste"><pose>-1.3 0 1.9 0 0 0</pose><geometry><box><size>0.2 0.2 3.2</size></box></geometry>
+        <material><ambient>0.2 0.2 0.22 1</ambient><diffuse>0.3 0.3 0.32 1</diffuse></material></visual>
+      <collision name="brazo"><pose>-0.05 0 3.35 0 0 0</pose><geometry><box><size>2.4 0.15 0.15</size></box></geometry></collision>
+      <visual name="brazo"><pose>-0.05 0 3.35 0 0 0</pose><geometry><box><size>2.4 0.15 0.15</size></box></geometry>
+        <material><ambient>0.2 0.2 0.22 1</ambient><diffuse>0.3 0.3 0.32 1</diffuse></material></visual>
+      <collision name="tablero"><pose>1.185 0 3.425 0 0 0</pose><geometry><box><size>0.03 1.8 1.05</size></box></geometry></collision>
+      <visual name="tablero"><pose>1.185 0 3.425 0 0 0</pose><geometry><box><size>0.03 1.8 1.05</size></box></geometry>
+        <material><ambient>0.85 0.9 0.95 0.6</ambient><diffuse>0.9 0.95 1 0.5</diffuse></material>
+        <transparency>0.4</transparency></visual>
+      <visual name="cuadro"><pose>1.201 0 3.175 0 0 0</pose><geometry><box><size>0.002 0.59 0.45</size></box></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+      <visual name="cuadro_dentro"><pose>1.202 0 3.175 0 0 0</pose><geometry><box><size>0.002 0.49 0.35</size></box></geometry>
+        <material><ambient>0.9 0.95 1 1</ambient><diffuse>0.9 0.95 1 1</diffuse></material></visual>
+      <collision name="sujecion"><pose>1.276 0 3.04 0 0 0</pose><geometry><box><size>0.15 0.12 0.02</size></box></geometry></collision>
+      <visual name="sujecion"><pose>1.276 0 3.04 0 0 0</pose><geometry><box><size>0.15 0.12 0.02</size></box></geometry>
+        <material><ambient>0.8 0.3 0.05 1</ambient><diffuse>0.95 0.4 0.05 1</diffuse></material></visual>
+      <collision name="aro"><pose>1.576 0 3.05 0 0 0</pose><geometry><mesh><uri>model://aro_baloncesto/meshes/aro.stl</uri></mesh></geometry></collision>
+      <visual name="aro"><pose>1.576 0 3.05 0 0 0</pose><geometry><mesh><uri>model://aro_baloncesto/meshes/aro.stl</uri></mesh></geometry>
+        <material><ambient>0.8 0.3 0.05 1</ambient><diffuse>0.95 0.4 0.05 1</diffuse></material></visual>
+      <visual name="red"><pose>1.576 0 3.05 0 0 0</pose><geometry><mesh><uri>model://aro_baloncesto/meshes/red.stl</uri></mesh></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        <transparency>0.3</transparency></visual>
+    </link>
+  </model>
+</sdf>

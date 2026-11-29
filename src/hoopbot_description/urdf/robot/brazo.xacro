@@ -1,0 +1,240 @@
+<?xml version="1.0"?>
+<!-- Brazo de 4 ejes: base (J1), horquilla y hombro (J2), eslabon 1 y codo (J3), eslabon 2 y muneca (J4).
+     Archivo generado por tools/build.py a partir de tools/piezas.py (medidas de la
+     Especificacion Rev A y masas del Diseno CAD v1). Si cambias una cota, cambiala en
+     piezas.py y vuelve a correr build.py: asi la malla, la masa y la inercia quedan iguales. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="robot_brazo">
+    <!-- K-03J1 · Actuador J1 CubeMars AK70-10 (bajo la tapa) · 0.62 kg -->
+    <xacro:pieza nombre="actuador_j1_link"
+                 padre="base_link"
+                 xyz="0.14 0 0.11"
+                 rpy="0 0 0"
+                 malla="robot/actuador_j1.stl"
+                 color="negro"
+                 masa="0.62"
+                 com="0 0 0"
+                 ixx="0.000330269" ixy="0" ixz="0" iyy="0.000330269" iyz="0" izz="0.000495204">
+      <colision/>
+    </xacro:pieza>
+    <!-- A-01 · Pedestal del rodamiento RU66 · 1.16 kg -->
+    <xacro:pieza nombre="a01_pedestal"
+                 padre="base_link"
+                 xyz="0.14 0 0.156"
+                 rpy="0 0 0"
+                 malla="robot/a01_pedestal.stl"
+                 color="aluminio"
+                 masa="1.16"
+                 com="0 0 -0.00292816"
+                 ixx="0.00154324" ixy="0" ixz="0" iyy="0.00154324" iyz="0" izz="0.00288123">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.0725" length="0.032"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-06 · Rodamiento de rodillos cruzados RU66 · 0.62 kg -->
+    <xacro:pieza nombre="rodamiento_ru66_link"
+                 padre="base_link"
+                 xyz="0.14 0 0.1795"
+                 rpy="0 0 0"
+                 malla="robot/rodamiento_ru66.stl"
+                 color="acero"
+                 masa="0.62"
+                 com="0 0 0"
+                 ixx="0.000408175" ixy="0" ixz="0" iyy="0.000408175" iyz="0" izz="0.0007931">
+      <colision/>
+    </xacro:pieza>
+    <!-- A-02 · Plato giratorio · 0.28 kg -->
+    <xacro:pieza nombre="brazo_giro_link"
+                 padre="base_link"
+                 xyz="0.14 0 0.14"
+                 rpy="0 0 0"
+                 malla="robot/brazo_giro.stl"
+                 color="aluminio"
+                 masa="0.28"
+                 com="0 0 0.0564273"
+                 ixx="0.000197033" ixy="0" ixz="0" iyy="0.00022482" iyz="0" izz="0.000301854"
+                 tipo="revolute"
+                 eje="0 0 1"
+                 junta="j1"
+                 lim_inf="-2.96706" lim_sup="2.96706"
+                 esfuerzo="24.8" vel="1.5">
+      <colision><collision><origin xyz="0 0 0.054" rpy="0 0 0"/><geometry><cylinder radius="0.055" length="0.014"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- A-13 · Adaptador de arrastre J1 · 0.1 kg -->
+    <xacro:pieza nombre="a13_adaptador_j1"
+                 padre="brazo_giro_link"
+                 xyz="0 0 0"
+                 rpy="0 0 0"
+                 malla="robot/a13_adaptador_j1.stl"
+                 color="aluminio"
+                 masa="0.1"
+                 com="0 0 0"
+                 ixx="2.22092e-05" ixy="0" ixz="0" iyy="2.22092e-05" iyz="0" izz="3.77518e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- A-03-1 · Placa de horquilla 110x139x6 · 0.19 kg -->
+    <xacro:pieza nombre="a03_1_horquilla_motor"
+                 padre="brazo_giro_link"
+                 xyz="0 -0.03 0.1305"
+                 rpy="0 0 0"
+                 malla="robot/a03_1_horquilla_motor.stl"
+                 color="aluminio"
+                 masa="0.19"
+                 com="0 0 -0.00257405"
+                 ixx="0.00031848" ixy="0" ixz="0" iyy="0.000521463" iyz="0" izz="0.000204123">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.11 0.006 0.139"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- A-03-2 · Placa de horquilla 110x139x6 · 0.22 kg -->
+    <xacro:pieza nombre="a03_2_horquilla_apoyo"
+                 padre="brazo_giro_link"
+                 xyz="0 0.03 0.1305"
+                 rpy="0 0 0"
+                 malla="robot/a03_2_horquilla_apoyo.stl"
+                 color="aluminio"
+                 masa="0.22"
+                 com="0 0 -0.00257405"
+                 ixx="0.000368767" ixy="0" ixz="0" iyy="0.000603799" iyz="0" izz="0.000236353">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.11 0.006 0.139"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-04 · Actuador J2 CubeMars AK80-64 · 0.85 kg -->
+    <xacro:pieza nombre="actuador_j2_link"
+                 padre="brazo_giro_link"
+                 xyz="0 -0.0638 0.15"
+                 rpy="0 0 0"
+                 malla="robot/actuador_j2.stl"
+                 color="negro"
+                 masa="0.85"
+                 com="0 5e-05 0"
+                 ixx="0.000777303" ixy="0" ixz="0" iyy="0.00101879" iyz="0" izz="0.000777303">
+      <colision><collision><origin xyz="0 5e-05 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.049" length="0.0615"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- A-04 · Apoyo loco del hombro · 0.067 kg -->
+    <xacro:pieza nombre="a04_apoyo_loco"
+                 padre="brazo_giro_link"
+                 xyz="0 0.039 0.15"
+                 rpy="0 0 0"
+                 malla="robot/a04_apoyo_loco.stl"
+                 color="aluminio"
+                 masa="0.067"
+                 com="0 0 0"
+                 ixx="3.49359e-05" ixy="0" ixz="0" iyy="6.82638e-05" iyz="0" izz="3.49359e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-35A · Rodamiento 6004-2RS · 0.07 kg -->
+    <xacro:pieza nombre="rodamiento_6004_link"
+                 padre="brazo_giro_link"
+                 xyz="0 0.039 0.15"
+                 rpy="0 0 0"
+                 malla="robot/rodamiento_6004.stl"
+                 color="acero"
+                 masa="0.07"
+                 com="0 0 0"
+                 ixx="1.02923e-05" ixy="0" ixz="0" iyy="1.89046e-05" iyz="0" izz="1.02923e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- A-05 · Raiz del eslabon 1 · 1.03 kg -->
+    <xacro:pieza nombre="eslabon1_link"
+                 padre="brazo_giro_link"
+                 xyz="0 0 0.15"
+                 rpy="0 0 0"
+                 malla="robot/eslabon1.stl"
+                 color="aluminio"
+                 masa="1.03"
+                 com="0 0 0.0389223"
+                 ixx="0.00184701" ixy="0" ixz="0" iyy="0.00200137" iyz="0" izz="0.000618542"
+                 tipo="revolute"
+                 eje="0 1 0"
+                 junta="j2"
+                 lim_inf="-1.5708" lim_sup="1.91986"
+                 esfuerzo="120" vel="1.4">
+      <colision><collision><origin xyz="0 0 0.04" rpy="0 0 0"/><geometry><box size="0.07 0.052 0.15"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- A-06 · Tubo del eslabon 1, D50x2 · 0.24 kg -->
+    <xacro:pieza nombre="a06_tubo_eslabon1"
+                 padre="eslabon1_link"
+                 xyz="0 0 0.23"
+                 rpy="0 0 0"
+                 malla="robot/a06_tubo_eslabon1.stl"
+                 color="aluminio"
+                 masa="0.24"
+                 com="0 0 0"
+                 ixx="0.00186913" ixy="0" ixz="0" iyy="0.00186913" iyz="0" izz="0.000138258">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.025" length="0.3"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- A-07 · Soporte del codo · 0.46 kg -->
+    <xacro:pieza nombre="a07_soporte_codo"
+                 padre="eslabon1_link"
+                 xyz="0 0 0.396"
+                 rpy="0 0 0"
+                 malla="robot/a07_soporte_codo.stl"
+                 color="aluminio"
+                 masa="0.46"
+                 com="0 0 -0.000580447"
+                 ixx="0.000474085" ixy="0" ixz="0" iyy="0.00051224" iyz="0" izz="0.000245462">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.064 0.052 0.112"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-05 · Actuador J3 CubeMars AK10-9 · 0.96 kg -->
+    <xacro:pieza nombre="actuador_j3_link"
+                 padre="eslabon1_link"
+                 xyz="0 0.051 0.42"
+                 rpy="0 0 0"
+                 malla="robot/actuador_j3.stl"
+                 color="negro"
+                 masa="0.96"
+                 com="0 0 0"
+                 ixx="0.000775315" ixy="0" ixz="0" iyy="0.00115063" iyz="0" izz="0.000775315">
+      <colision><collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.049" length="0.05"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- A-08 · Brida del antebrazo (lleva el tubo 130 mm a +Y) · 0.32 kg -->
+    <xacro:pieza nombre="eslabon2_link"
+                 padre="eslabon1_link"
+                 xyz="0 0.13 0.42"
+                 rpy="0 0 0"
+                 malla="robot/eslabon2.stl"
+                 color="aluminio"
+                 masa="0.32"
+                 com="0 -0.0140471 0.0120533"
+                 ixx="0.0004099" ixy="0" ixz="0" iyy="0.000359458" iyz="-4.29431e-05" izz="0.000232252"
+                 tipo="revolute"
+                 eje="0 1 0"
+                 junta="j3"
+                 lim_inf="0" lim_sup="3.14159"
+                 esfuerzo="48" vel="2">
+      <colision><collision><origin xyz="0 -0.017 0.02" rpy="0 0 0"/><geometry><box size="0.06 0.074 0.11"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- A-09 · Tubo del eslabon 2, D40x2 · 0.16 kg -->
+    <xacro:pieza nombre="a09_tubo_eslabon2"
+                 padre="eslabon2_link"
+                 xyz="0 0 0.165"
+                 rpy="0 0 0"
+                 malla="robot/a09_tubo_eslabon2.stl"
+                 color="aluminio"
+                 masa="0.16"
+                 com="0 0 0"
+                 ixx="0.000862247" ixy="0" ixz="0" iyy="0.000862247" iyz="0" izz="5.7827e-05">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.25"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- A-10 · Soporte de muneca · 0.24 kg -->
+    <xacro:pieza nombre="a10_soporte_muneca"
+                 padre="eslabon2_link"
+                 xyz="0 -0.003 0.3225"
+                 rpy="0 0 0"
+                 malla="robot/a10_soporte_muneca.stl"
+                 color="aluminio"
+                 masa="0.24"
+                 com="0 -0.00108553 -0.0206743"
+                 ixx="0.000262914" ixy="0" ixz="0" iyy="0.000271832" iyz="4.23336e-05" izz="9.88977e-05">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.06 0.046 0.135"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-03J4 · Actuador J4 CubeMars AK70-10 · 0.62 kg -->
+    <xacro:pieza nombre="actuador_j4_link"
+                 padre="eslabon2_link"
+                 xyz="0 -0.046 0.36"
+                 rpy="0 0 0"
+                 malla="robot/actuador_j4.stl"
+                 color="negro"
+                 masa="0.62"
+                 com="0 0 0"
+                 ixx="0.000330269" ixy="0" ixz="0" iyy="0.000495204" iyz="0" izz="0.000330269">
+      <colision><collision><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.04" length="0.04"/></geometry></collision></colision>
+    </xacro:pieza>
+  </xacro:macro>
+</robot>

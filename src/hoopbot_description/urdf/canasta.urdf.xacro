@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!-- HoopBot v4: canasta lanzadora (Rev A seccion 8 + Diseno CAD v1).
+     Origen en el piso sobre el eje de giro. X hacia la boca de salida, Y izquierda, Z arriba.
+     Lo que esta por encima de la base gira junto (torreta_joint, giro continuo). -->
+<robot name="canasta" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find hoopbot_description)/urdf/comun/materiales.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/comun/pieza.xacro"/>
+
+  <xacro:include filename="$(find hoopbot_description)/urdf/canasta/base.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/canasta/torreta.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/canasta/volantes.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/canasta/embudo.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/canasta/gazebo.xacro"/>
+
+  <link name="canasta_footprint"/>
+
+  <xacro:canasta_base/>
+  <xacro:canasta_torreta/>
+  <xacro:canasta_volantes/>
+  <xacro:canasta_embudo/>
+
+  <link name="camara_canasta_optical_frame"/>
+  <joint name="camara_canasta_optical_joint" type="fixed">
+    <parent link="camara_canasta_link"/>
+    <child link="camara_canasta_optical_frame"/>
+    <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <xacro:canasta_gazebo/>
+</robot>

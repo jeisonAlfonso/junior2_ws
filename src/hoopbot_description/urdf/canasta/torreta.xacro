@@ -1,0 +1,460 @@
+<?xml version="1.0"?>
+<!-- Torreta (gira): piso, paredes, techo, puas, empujador, rampa, bateria y camara.
+     Archivo generado por tools/build.py a partir de tools/piezas.py (medidas de la
+     Especificacion Rev A y masas del Diseno CAD v1). Si cambias una cota, cambiala en
+     piezas.py y vuelve a correr build.py: asi la malla, la masa y la inercia quedan iguales. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="canasta_torreta">
+    <!-- C-06 · Placa giratoria · 1.78 kg -->
+    <xacro:pieza nombre="torreta_link"
+                 padre="canasta_base_link"
+                 xyz="0 0 0.037"
+                 rpy="0 0 0"
+                 malla="canasta/torreta.stl"
+                 color="aluminio"
+                 masa="1.78"
+                 com="0 0 0.002"
+                 ixx="0.0295429" ixy="0" ixz="0" iyy="0.0244124" iyz="0" izz="0.0539506"
+                 tipo="continuous"
+                 eje="0 0 1"
+                 junta="torreta_joint"
+                 esfuerzo="10.6" vel="3.1">
+      <colision><collision><origin xyz="0 0 0.002" rpy="0 0 0"/><geometry><box size="0.4 0.44 0.004"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-03 · Anillo de alojamiento · 0.27 kg -->
+    <xacro:pieza nombre="c03_anillo_alojamiento"
+                 padre="torreta_link"
+                 xyz="0 0 -0.0095"
+                 rpy="0 0 0"
+                 malla="canasta/c03_anillo_alojamiento.stl"
+                 color="aluminio"
+                 masa="0.27"
+                 com="0 0 0"
+                 ixx="0.000725736" ixy="0" ixz="0" iyy="0.000725736" iyz="0" izz="0.00144387">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-05 · Reten exterior · 0.07 kg -->
+    <xacro:pieza nombre="c05_reten_exterior"
+                 padre="torreta_link"
+                 xyz="0 0 -0.0015"
+                 rpy="0 0 0"
+                 malla="canasta/c05_reten_exterior.stl"
+                 color="aluminio"
+                 masa="0.07"
+                 com="0 0 0"
+                 ixx="0.00018187" ixy="0" ixz="0" iyy="0.00018187" iyz="0" izz="0.000363634">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-08 · Plato de arrastre · 0.036 kg -->
+    <xacro:pieza nombre="c08_plato_arrastre"
+                 padre="torreta_link"
+                 xyz="0 0 0.028"
+                 rpy="0 0 0"
+                 malla="canasta/c08_plato_arrastre.stl"
+                 color="aluminio"
+                 masa="0.036"
+                 com="0 0 0"
+                 ixx="8.162e-06" ixy="0" ixz="0" iyy="8.162e-06" iyz="0" izz="1.6174e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-33 · Columna del piso, largo 32.5 · 0.004 kg -->
+    <xacro:pieza nombre="c33_columna_a_der"
+                 padre="torreta_link"
+                 xyz="-0.05 -0.15 0.0203"
+                 rpy="0 0 0"
+                 malla="canasta/c33_columna_a_der.stl"
+                 color="aluminio"
+                 masa="0.004"
+                 com="0 0 -4.81703e-05"
+                 ixx="3.73289e-07" ixy="0" ixz="0" iyy="3.73289e-07" iyz="0" izz="4.22521e-08">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-33 · Columna del piso, largo 32.5 · 0.004 kg -->
+    <xacro:pieza nombre="c33_columna_a_izq"
+                 padre="torreta_link"
+                 xyz="-0.05 0.15 0.0203"
+                 rpy="0 0 0"
+                 malla="canasta/c33_columna_a_izq.stl"
+                 color="aluminio"
+                 masa="0.004"
+                 com="0 0 -4.81703e-05"
+                 ixx="3.73289e-07" ixy="0" ixz="0" iyy="3.73289e-07" iyz="0" izz="4.22521e-08">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-33 · Columna del piso, largo 37.1 · 0.004 kg -->
+    <xacro:pieza nombre="c33_columna_b_der"
+                 padre="torreta_link"
+                 xyz="0.0157 -0.15 0.0225"
+                 rpy="0 0 0"
+                 malla="canasta/c33_columna_b_der.stl"
+                 color="aluminio"
+                 masa="0.004"
+                 com="0 0 4.89255e-05"
+                 ixx="4.79876e-07" ixy="0" ixz="0" iyy="4.79876e-07" iyz="0" izz="4.22521e-08">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-33 · Columna del piso, largo 37.1 · 0.004 kg -->
+    <xacro:pieza nombre="c33_columna_b_izq"
+                 padre="torreta_link"
+                 xyz="0.0157 0.15 0.0225"
+                 rpy="0 0 0"
+                 malla="canasta/c33_columna_b_izq.stl"
+                 color="aluminio"
+                 masa="0.004"
+                 com="0 0 4.89255e-05"
+                 ixx="4.79876e-07" ixy="0" ixz="0" iyy="4.79876e-07" iyz="0" izz="4.22521e-08">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-09 · Piso del tunel, 4 grados hacia atras · 1.4 kg -->
+    <xacro:pieza nombre="c09_piso_tunel"
+                 padre="torreta_link"
+                 xyz="0 0 0.0415"
+                 rpy="0 -0.0698132 0"
+                 malla="canasta/c09_piso_tunel.stl"
+                 color="aluminio"
+                 masa="1.4"
+                 com="0 0 0"
+                 ixx="0.0221789" ixy="0" ixz="0" iyy="0.0186677" iyz="0" izz="0.0408445">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.4 0.436 0.003"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-10 · Revestimiento de EVA · 0.13 kg -->
+    <xacro:pieza nombre="c10_revestimiento_eva"
+                 padre="torreta_link"
+                 xyz="0 0 0.0455"
+                 rpy="0 -0.0698132 0"
+                 malla="canasta/c10_revestimiento_eva.stl"
+                 color="negro"
+                 masa="0.13"
+                 com="0 0 0"
+                 ixx="0.00205964" ixy="0" ixz="0" iyy="0.0017336" iyz="0" izz="0.00379271">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.4 0.436 0.005"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-11 · Pared lateral · 0.8 kg -->
+    <xacro:pieza nombre="c11_pared_izq"
+                 padre="torreta_link"
+                 xyz="0 0.219 0.1695"
+                 rpy="0 0 0"
+                 malla="canasta/c11_pared_izq.stl"
+                 color="gris_claro"
+                 masa="0.8"
+                 com="0 0 0"
+                 ixx="0.00730433" ixy="0" ixz="0" iyy="0.0179707" iyz="0" izz="0.0106669">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.4 0.002 0.331"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-11 · Pared lateral · 0.8 kg -->
+    <xacro:pieza nombre="c11_pared_der"
+                 padre="torreta_link"
+                 xyz="0 -0.219 0.1695"
+                 rpy="0 0 0"
+                 malla="canasta/c11_pared_der.stl"
+                 color="gris_claro"
+                 masa="0.8"
+                 com="0 0 0"
+                 ixx="0.00730433" ixy="0" ixz="0" iyy="0.0179707" iyz="0" izz="0.0106669">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.4 0.002 0.331"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-12 · Pared trasera · 0.86 kg -->
+    <xacro:pieza nombre="c12_pared_trasera"
+                 padre="torreta_link"
+                 xyz="-0.201 0 0.1695"
+                 rpy="0 0 0"
+                 malla="canasta/c12_pared_trasera.stl"
+                 color="gris_claro"
+                 masa="0.86"
+                 com="0 0 0"
+                 ixx="0.0217265" ixy="0" ixz="0" iyy="0.00785216" iyz="0" izz="0.013875">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.002 0.44 0.331"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-13 · Techo con agujero D273 · 0.95 kg -->
+    <xacro:pieza nombre="c13_techo"
+                 padre="torreta_link"
+                 xyz="0 0 0.3365"
+                 rpy="0 0 0"
+                 malla="canasta/c13_techo.stl"
+                 color="gris_claro"
+                 masa="0.95"
+                 com="0 0 0"
+                 ixx="0.0206793" ixy="0" ixz="0" iyy="0.0170931" iyz="0" izz="0.037771">
+      <colision><collision><origin xyz="0.1685 0 0" rpy="0 0 0"/><geometry><box size="0.067 0.44 0.003"/></geometry></collision>
+        <collision><origin xyz="-0.1685 0 0" rpy="0 0 0"/><geometry><box size="0.067 0.44 0.003"/></geometry></collision>
+        <collision><origin xyz="0 0.17825 0" rpy="0 0 0"/><geometry><box size="0.27 0.0835 0.003"/></geometry></collision>
+        <collision><origin xyz="0 -0.17825 0" rpy="0 0 0"/><geometry><box size="0.27 0.0835 0.003"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-19 · Pua (dibujada abierta) · 0.18 kg -->
+    <xacro:pieza nombre="c19_pua_izq"
+                 padre="torreta_link"
+                 xyz="0 0.15 0.3805"
+                 rpy="0 0 0"
+                 malla="canasta/c19_pua_izq.stl"
+                 color="acero"
+                 masa="0.18"
+                 com="0.0183333 0 -0.0175"
+                 ixx="5.5872e-05" ixy="0" ixz="-6.6e-05" iyy="0.000320123" iyz="0" izz="0.000266498">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-20 · Manguito de pua · 0.034 kg -->
+    <xacro:pieza nombre="c20_manguito_pua_izq"
+                 padre="torreta_link"
+                 xyz="-0.045 0.15 0.353"
+                 rpy="0 0 0"
+                 malla="canasta/c20_manguito_pua_izq.stl"
+                 color="blanco"
+                 masa="0.034"
+                 com="0 0 0"
+                 ixx="2.12159e-06" ixy="0" ixz="0" iyy="3.61079e-06" iyz="0" izz="3.61079e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-22 · Tope de cierre de pua · 0.01 kg -->
+    <xacro:pieza nombre="c22_tope_pua_izq"
+                 padre="torreta_link"
+                 xyz="0.02 0.165 0.343"
+                 rpy="0 0 0"
+                 malla="canasta/c22_tope_pua_izq.stl"
+                 color="blanco"
+                 masa="0.01"
+                 com="0 0 0"
+                 ixx="2.70833e-07" ixy="0" ixz="0" iyy="2.70833e-07" iyz="0" izz="3.75e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-26 · Tope trasero · 0.037 kg -->
+    <xacro:pieza nombre="c26_tope_trasero_izq"
+                 padre="torreta_link"
+                 xyz="-0.1544 0.06 0.17"
+                 rpy="0 0 0"
+                 malla="canasta/c26_tope_trasero_izq.stl"
+                 color="blanco"
+                 masa="0.037"
+                 com="0.019119 0 0"
+                 ixx="2.88786e-06" ixy="0" ixz="0" iyy="2.57564e-05" iyz="0" izz="2.57564e-05">
+      <colision><collision><origin xyz="0.0357 0 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.015" length="0.02"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-19 · Pua (dibujada abierta) · 0.18 kg -->
+    <xacro:pieza nombre="c19_pua_der"
+                 padre="torreta_link"
+                 xyz="0 -0.15 0.3805"
+                 rpy="0 0 0"
+                 malla="canasta/c19_pua_der.stl"
+                 color="acero"
+                 masa="0.18"
+                 com="0.0183333 0 -0.0175"
+                 ixx="5.5872e-05" ixy="0" ixz="-6.6e-05" iyy="0.000320123" iyz="0" izz="0.000266498">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-20 · Manguito de pua · 0.034 kg -->
+    <xacro:pieza nombre="c20_manguito_pua_der"
+                 padre="torreta_link"
+                 xyz="-0.045 -0.15 0.353"
+                 rpy="0 0 0"
+                 malla="canasta/c20_manguito_pua_der.stl"
+                 color="blanco"
+                 masa="0.034"
+                 com="0 0 0"
+                 ixx="2.12159e-06" ixy="0" ixz="0" iyy="3.61079e-06" iyz="0" izz="3.61079e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-22 · Tope de cierre de pua · 0.01 kg -->
+    <xacro:pieza nombre="c22_tope_pua_der"
+                 padre="torreta_link"
+                 xyz="0.02 -0.165 0.343"
+                 rpy="0 0 0"
+                 malla="canasta/c22_tope_pua_der.stl"
+                 color="blanco"
+                 masa="0.01"
+                 com="0 0 0"
+                 ixx="2.70833e-07" ixy="0" ixz="0" iyy="2.70833e-07" iyz="0" izz="3.75e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-26 · Tope trasero · 0.037 kg -->
+    <xacro:pieza nombre="c26_tope_trasero_der"
+                 padre="torreta_link"
+                 xyz="-0.1544 -0.06 0.17"
+                 rpy="0 0 0"
+                 malla="canasta/c26_tope_trasero_der.stl"
+                 color="blanco"
+                 masa="0.037"
+                 com="0.019119 0 0"
+                 ixx="2.88786e-06" ixy="0" ixz="0" iyy="2.57564e-05" iyz="0" izz="2.57564e-05">
+      <colision><collision><origin xyz="0.0357 0 0" rpy="0 1.5708 0"/><geometry><cylinder radius="0.015" length="0.02"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-23 · Varillaje del separador (aprox) · 0.028 kg -->
+    <xacro:pieza nombre="c23_varillaje_separador"
+                 padre="torreta_link"
+                 xyz="-0.17 0 0.3742"
+                 rpy="0 0 0"
+                 malla="canasta/c23_varillaje_separador.stl"
+                 color="aluminio"
+                 masa="0.028"
+                 com="0 0 0.0117523"
+                 ixx="0.000361983" ixy="0" ixz="0" iyy="3.94124e-06" iyz="0" izz="0.000358125">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-32 · Servo del separador XM540-W270 · 0.17 kg -->
+    <xacro:pieza nombre="servo_separador_link"
+                 padre="torreta_link"
+                 xyz="-0.17 0 0.36"
+                 rpy="0 0 0"
+                 malla="canasta/servo_separador.stl"
+                 color="negro"
+                 masa="0.17"
+                 com="0 0 0"
+                 ixx="7.59085e-05" ixy="0" ixz="0" iyy="4.33252e-05" iyz="0" izz="6.43804e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-24 · Brazo del empujador · 0.072 kg -->
+    <xacro:pieza nombre="c24_brazo_empujador"
+                 padre="torreta_link"
+                 xyz="-0.1475 0 0.243"
+                 rpy="0 0 0"
+                 malla="canasta/c24_brazo_empujador.stl"
+                 color="aluminio"
+                 masa="0.072"
+                 com="0 0 0"
+                 ixx="0.00015375" ixy="0" ixz="0" iyy="0.00015735" iyz="0" izz="3.9e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-25 · Rodillo del empujador · 0.022 kg -->
+    <xacro:pieza nombre="c25_rodillo_empujador"
+                 padre="torreta_link"
+                 xyz="-0.148 0 0.172"
+                 rpy="0 0 0"
+                 malla="canasta/c25_rodillo_empujador.stl"
+                 color="negro"
+                 masa="0.022"
+                 com="0 0 0"
+                 ixx="4.16885e-06" ixy="0" ixz="0" iyy="2.47103e-06" iyz="0" izz="4.16885e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-36 · Soporte del servo del empujador · 0.019 kg -->
+    <xacro:pieza nombre="c36_soporte_servo_empujador"
+                 padre="torreta_link"
+                 xyz="-0.1675 -0.06 0.309"
+                 rpy="0 0 0"
+                 malla="canasta/c36_soporte_servo_empujador.stl"
+                 color="aluminio"
+                 masa="0.019"
+                 com="0 0 0"
+                 ixx="4.30667e-06" ixy="0" ixz="0" iyy="6.22092e-06" iyz="0" izz="1.96492e-06">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-33E · Servo del empujador XM430-W350 · 0.082 kg -->
+    <xacro:pieza nombre="servo_empujador_link"
+                 padre="torreta_link"
+                 xyz="-0.168 -0.041 0.308"
+                 rpy="0 0 0"
+                 malla="canasta/servo_empujador.stl"
+                 color="negro"
+                 masa="0.082"
+                 com="0 0 0"
+                 ixx="2.26747e-05" ixy="0" ixz="0" iyy="2.03257e-05" iyz="0" izz="1.34497e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-27 · Rampa de salida a 25 grados · 0.28 kg -->
+    <xacro:pieza nombre="c27_rampa_salida"
+                 padre="torreta_link"
+                 xyz="0.267973 0 0.0293036"
+                 rpy="0 0.436332 0"
+                 malla="canasta/c27_rampa_salida.stl"
+                 color="aluminio"
+                 masa="0.28"
+                 com="0 0 0"
+                 ixx="0.00443567" ixy="0" ixz="0" iyy="0.000525093" iyz="0" izz="0.00496057">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.15 0.436 0.002"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-34 · Bandeja de bateria (posicion aprox) · 0.15 kg -->
+    <xacro:pieza nombre="c34_bandeja_bateria"
+                 padre="torreta_link"
+                 xyz="-0.162 0.145 0.3388"
+                 rpy="0 0 0"
+                 malla="canasta/c34_bandeja_bateria.stl"
+                 color="aluminio"
+                 masa="0.15"
+                 com="0 0 -5e-05"
+                 ixx="0.000245028" ixy="0" ixz="0" iyy="6.12781e-05" iyz="0" izz="0.00030625">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-39P · Bateria 6S2P · 1.0 kg -->
+    <xacro:pieza nombre="bateria_canasta_link"
+                 padre="torreta_link"
+                 xyz="-0.162 0.145 0.362"
+                 rpy="0 0 0"
+                 malla="canasta/bateria_canasta.stl"
+                 color="azul"
+                 masa="1.0"
+                 com="0 0 0"
+                 ixx="0.00171008" ixy="0" ixz="0" iyy="0.00053175" iyz="0" izz="0.00190433">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-36P · Caja de electronica (Raspberry Pi 5) · 0.4 kg -->
+    <xacro:pieza nombre="caja_electronica_1"
+                 padre="torreta_link"
+                 xyz="-0.162 -0.145 0.363"
+                 rpy="0 0 0"
+                 malla="canasta/caja_electronica_1.stl"
+                 color="gris_oscuro"
+                 masa="0.4"
+                 com="0 0 0"
+                 ixx="0.000416667" ixy="0" ixz="0" iyy="0.000246667" iyz="0" izz="0.000496667">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-36P · Caja de electronica · 0.4 kg -->
+    <xacro:pieza nombre="caja_electronica_2"
+                 padre="torreta_link"
+                 xyz="0.165 0.15 0.363"
+                 rpy="0 0 0"
+                 malla="canasta/caja_electronica_2.stl"
+                 color="gris_oscuro"
+                 masa="0.4"
+                 com="0 0 0"
+                 ixx="0.000416667" ixy="0" ixz="0" iyy="0.000246667" iyz="0" izz="0.000496667">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-31 · Controlador VESC · 0.1 kg -->
+    <xacro:pieza nombre="vesc_1"
+                 padre="torreta_link"
+                 xyz="0.165 -0.15 0.3455"
+                 rpy="0 0 0"
+                 malla="canasta/vesc_1.stl"
+                 color="rojo_oscuro"
+                 masa="0.1"
+                 com="0 0 0"
+                 ixx="3.1875e-05" ixy="0" ixz="0" iyy="1.52083e-05" iyz="0" izz="4.33333e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-31 · Controlador VESC · 0.1 kg -->
+    <xacro:pieza nombre="vesc_2"
+                 padre="torreta_link"
+                 xyz="0.165 -0.15 0.3605"
+                 rpy="0 0 0"
+                 malla="canasta/vesc_2.stl"
+                 color="rojo_oscuro"
+                 masa="0.1"
+                 com="0 0 0"
+                 ixx="3.1875e-05" ixy="0" ixz="0" iyy="1.52083e-05" iyz="0" izz="4.33333e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-35 · Soporte de camara, 15 grados hacia arriba · 0.042 kg -->
+    <xacro:pieza nombre="c35_soporte_camara"
+                 padre="torreta_link"
+                 xyz="0.1825 0 0.3395"
+                 rpy="0 0 0"
+                 malla="canasta/c35_soporte_camara.stl"
+                 color="negro"
+                 masa="0.042"
+                 com="0 0 0"
+                 ixx="1.26315e-05" ixy="0" ixz="0" iyy="4.319e-06" iyz="0" izz="1.68875e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-37 · Camara OAK-D Pro de la canasta · 0.091 kg -->
+    <xacro:pieza nombre="camara_canasta_link"
+                 padre="torreta_link"
+                 xyz="0.185 0 0.358"
+                 rpy="0 -0.261799 0"
+                 malla="canasta/camara_canasta.stl"
+                 color="gris_oscuro"
+                 masa="0.091"
+                 com="8.52533e-05 0 0"
+                 ixx="7.83061e-05" ixy="0" ixz="0" iyy="1.05704e-05" iyz="0" izz="7.57572e-05">
+      <colision/>
+    </xacro:pieza>
+  </xacro:macro>
+</robot>

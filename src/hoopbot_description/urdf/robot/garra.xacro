@@ -1,0 +1,245 @@
+<?xml version="1.0"?>
+<!-- Garra de 3 dedos: palma, mecanismo y dedos con yemas.
+     Archivo generado por tools/build.py a partir de tools/piezas.py (medidas de la
+     Especificacion Rev A y masas del Diseno CAD v1). Si cambias una cota, cambiala en
+     piezas.py y vuelve a correr build.py: asi la malla, la masa y la inercia quedan iguales. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="robot_garra">
+    <!-- A-11 · Brida de garra · 0.12 kg -->
+    <xacro:pieza nombre="garra_link"
+                 padre="eslabon2_link"
+                 xyz="0 0 0.36"
+                 rpy="0 0 0"
+                 malla="robot/garra.stl"
+                 color="aluminio"
+                 masa="0.12"
+                 com="0 0 0.010676"
+                 ixx="7.06707e-05" ixy="0" ixz="0" iyy="7.78604e-05" iyz="0" izz="3.75464e-05"
+                 tipo="revolute"
+                 eje="0 1 0"
+                 junta="j4"
+                 lim_inf="-1.8326" lim_sup="1.5708"
+                 esfuerzo="24.8" vel="3">
+      <colision/>
+    </xacro:pieza>
+    <!-- G-01 · Cuerpo de la palma D190x50 (PA12) · 0.22 kg -->
+    <xacro:pieza nombre="g01_cuerpo_palma"
+                 padre="garra_link"
+                 xyz="0 0 0.076"
+                 rpy="0 0 0"
+                 malla="robot/g01_cuerpo_palma.stl"
+                 color="naranja"
+                 masa="0.22"
+                 com="0 0 -0.0108335"
+                 ixx="0.000770255" ixy="0" ixz="0" iyy="0.000770255" iyz="0" izz="0.00143375">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.095" length="0.05"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- G-02 · Tapa de la palma, con ranuras para los dedos · 0.11 kg -->
+    <xacro:pieza nombre="g02_tapa_palma"
+                 padre="garra_link"
+                 xyz="-0.0006 0 0.103"
+                 rpy="0 0 0"
+                 malla="robot/g02_tapa_palma.stl"
+                 color="naranja"
+                 masa="0.11"
+                 com="0.000599996 0 0"
+                 ixx="0.000237193" ixy="0" ixz="0" iyy="0.000237193" iyz="0" izz="0.000474092">
+      <colision/>
+    </xacro:pieza>
+    <!-- G-09 · Almohadilla de espuma D150x45 · 0.024 kg -->
+    <xacro:pieza nombre="g09_almohadilla"
+                 padre="garra_link"
+                 xyz="0 0 0.1275"
+                 rpy="0 0 0"
+                 malla="robot/g09_almohadilla.stl"
+                 color="negro"
+                 masa="0.024"
+                 com="0 0 0"
+                 ixx="3.77458e-05" ixy="0" ixz="0" iyy="3.77458e-05" iyz="0" izz="6.73917e-05">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.15 0.15 0.045"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-07 · Servo Dynamixel XM430-W350 · 0.082 kg -->
+    <xacro:pieza nombre="servo_garra_link"
+                 padre="garra_link"
+                 xyz="0 0 0.078"
+                 rpy="0 0 0"
+                 malla="robot/servo_garra.stl"
+                 color="negro"
+                 masa="0.082"
+                 com="0 0 0"
+                 ixx="2.17368e-05" ixy="0" ixz="0" iyy="1.93879e-05" iyz="0" izz="1.34497e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- G-05 · Cruceta · 0.051 kg -->
+    <xacro:pieza nombre="g05_cruceta"
+                 padre="garra_link"
+                 xyz="0.0075 0 0.0905"
+                 rpy="0 0 0"
+                 malla="robot/g05_cruceta.stl"
+                 color="aluminio"
+                 masa="0.051"
+                 com="-0.0075 0 0"
+                 ixx="2.43093e-05" ixy="0" ixz="0" iyy="2.43093e-05" iyz="0" izz="4.84061e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- G-06 · Eslabon de dedo (30 entre centros) · 0.002 kg -->
+    <xacro:pieza nombre="g06_eslabon_dedo_1"
+                 padre="garra_link"
+                 xyz="0.062 0 0.0945"
+                 rpy="0 0 0"
+                 malla="robot/g06_eslabon_dedo_1.stl"
+                 color="aluminio"
+                 masa="0.002"
+                 com="0 0 0"
+                 ixx="7.5e-09" ixy="0" ixz="0" iyy="1.515e-07" iyz="0" izz="1.56e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- G-06 · Eslabon de dedo (30 entre centros) · 0.002 kg -->
+    <xacro:pieza nombre="g06_eslabon_dedo_2"
+                 padre="garra_link"
+                 xyz="-0.031 0.0537 0.0945"
+                 rpy="0 0 0"
+                 malla="robot/g06_eslabon_dedo_2.stl"
+                 color="aluminio"
+                 masa="0.002"
+                 com="0 -6.42497e-06 0"
+                 ixx="1.155e-07" ixy="6.23538e-08" ixz="0" iyy="4.35e-08" iyz="0" izz="1.56e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- G-06 · Eslabon de dedo (30 entre centros) · 0.002 kg -->
+    <xacro:pieza nombre="g06_eslabon_dedo_3"
+                 padre="garra_link"
+                 xyz="-0.031 -0.0537 0.0945"
+                 rpy="0 0 0"
+                 malla="robot/g06_eslabon_dedo_3.stl"
+                 color="aluminio"
+                 masa="0.002"
+                 com="0 6.42497e-06 0"
+                 ixx="1.155e-07" ixy="-6.23538e-08" ixz="0" iyy="4.35e-08" iyz="0" izz="1.56e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- G-07 · Manivela · 0.002 kg -->
+    <xacro:pieza nombre="g07_manivela"
+                 padre="garra_link"
+                 xyz="0.006 0 0.098"
+                 rpy="0 0 0"
+                 malla="robot/g07_manivela.stl"
+                 color="aluminio"
+                 masa="0.002"
+                 com="0 0 0"
+                 ixx="7.5e-09" ixy="0" ixz="0" iyy="2.55e-08" iyz="0" izz="3e-08">
+      <colision/>
+    </xacro:pieza>
+    <!-- G-08 · Biela · 0.002 kg -->
+    <xacro:pieza nombre="g08_biela"
+                 padre="garra_link"
+                 xyz="0 0.012 0.098"
+                 rpy="0 0 0"
+                 malla="robot/g08_biela.stl"
+                 color="aluminio"
+                 masa="0.002"
+                 com="0 0 0"
+                 ixx="1.515e-07" ixy="0" ixz="0" iyy="7.5e-09" iyz="0" izz="1.56e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- G-03 · Dedo 1 (PA12), pivote en D160 a 95 de J4 · 0.1 kg -->
+    <xacro:pieza nombre="dedo_1_link"
+                 padre="garra_link"
+                 xyz="0.08 0 0.095"
+                 rpy="0 0 0"
+                 malla="robot/dedo_1.stl"
+                 color="naranja"
+                 masa="0.1"
+                 com="0.0428256 0 0.122647"
+                 ixx="0.000550885" ixy="0" ixz="-7.33132e-05" iyy="0.000575349" iyz="0" izz="3.48807e-05"
+                 tipo="revolute"
+                 eje="0 1 0"
+                 junta="dedo_1_joint"
+                 lim_inf="0" lim_sup="0.261799"
+                 esfuerzo="5" vel="1">
+      <colision><collision><origin xyz="0.021 0 0.0325" rpy="0 0.573667 0"/><geometry><box size="0.014 0.025 0.0773886"/></geometry></collision>
+        <collision><origin xyz="0.051 0 0.095" rpy="0 0.291457 0"/><geometry><box size="0.014 0.025 0.0626418"/></geometry></collision>
+        <collision><origin xyz="0.06 0 0.15" rpy="0 0 0"/><geometry><box size="0.014 0.025 0.05"/></geometry></collision>
+        <collision><origin xyz="0.054 0 0.195" rpy="0 -0.291457 0"/><geometry><box size="0.014 0.025 0.0417612"/></geometry></collision>
+        <collision><origin xyz="0.039 0 0.2325" rpy="0 -0.475011 0"/><geometry><box size="0.014 0.025 0.0393573"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- G-04 · Yema TPU 85A · 0.009 kg -->
+    <xacro:pieza nombre="g04_yema_1"
+                 padre="dedo_1_link"
+                 xyz="0.0263893 0 0.232969"
+                 rpy="0 -0.475011 0"
+                 malla="robot/g04_yema_1.stl"
+                 color="negro"
+                 masa="0.009"
+                 com="0 0 0"
+                 ixx="1.66875e-06" ixy="0" ixz="0" iyy="1.248e-06" iyz="0" izz="5.1675e-07">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.008 0.025 0.04"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- G-03 · Dedo 2 (PA12), pivote en D160 a 95 de J4 · 0.1 kg -->
+    <xacro:pieza nombre="dedo_2_link"
+                 padre="garra_link"
+                 xyz="-0.04 0.069282 0.095"
+                 rpy="0 0 2.0944"
+                 malla="robot/dedo_2.stl"
+                 color="naranja"
+                 masa="0.1"
+                 com="0.0428256 0 0.122647"
+                 ixx="0.000550885" ixy="0" ixz="-7.33132e-05" iyy="0.000575349" iyz="0" izz="3.48807e-05"
+                 tipo="revolute"
+                 eje="0 1 0"
+                 junta="dedo_2_joint"
+                 lim_inf="0" lim_sup="0.261799"
+                 esfuerzo="5" vel="1">
+      <colision><collision><origin xyz="0.021 0 0.0325" rpy="0 0.573667 0"/><geometry><box size="0.014 0.025 0.0773886"/></geometry></collision>
+        <collision><origin xyz="0.051 0 0.095" rpy="0 0.291457 0"/><geometry><box size="0.014 0.025 0.0626418"/></geometry></collision>
+        <collision><origin xyz="0.06 0 0.15" rpy="0 0 0"/><geometry><box size="0.014 0.025 0.05"/></geometry></collision>
+        <collision><origin xyz="0.054 0 0.195" rpy="0 -0.291457 0"/><geometry><box size="0.014 0.025 0.0417612"/></geometry></collision>
+        <collision><origin xyz="0.039 0 0.2325" rpy="0 -0.475011 0"/><geometry><box size="0.014 0.025 0.0393573"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- G-04 · Yema TPU 85A · 0.009 kg -->
+    <xacro:pieza nombre="g04_yema_2"
+                 padre="dedo_2_link"
+                 xyz="0.0263893 0 0.232969"
+                 rpy="0 -0.475011 0"
+                 malla="robot/g04_yema_2.stl"
+                 color="negro"
+                 masa="0.009"
+                 com="0 0 0"
+                 ixx="1.66875e-06" ixy="0" ixz="0" iyy="1.248e-06" iyz="0" izz="5.1675e-07">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.008 0.025 0.04"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- G-03 · Dedo 3 (PA12), pivote en D160 a 95 de J4 · 0.1 kg -->
+    <xacro:pieza nombre="dedo_3_link"
+                 padre="garra_link"
+                 xyz="-0.04 -0.069282 0.095"
+                 rpy="0 0 4.18879"
+                 malla="robot/dedo_3.stl"
+                 color="naranja"
+                 masa="0.1"
+                 com="0.0428256 0 0.122647"
+                 ixx="0.000550885" ixy="0" ixz="-7.33132e-05" iyy="0.000575349" iyz="0" izz="3.48807e-05"
+                 tipo="revolute"
+                 eje="0 1 0"
+                 junta="dedo_3_joint"
+                 lim_inf="0" lim_sup="0.261799"
+                 esfuerzo="5" vel="1">
+      <colision><collision><origin xyz="0.021 0 0.0325" rpy="0 0.573667 0"/><geometry><box size="0.014 0.025 0.0773886"/></geometry></collision>
+        <collision><origin xyz="0.051 0 0.095" rpy="0 0.291457 0"/><geometry><box size="0.014 0.025 0.0626418"/></geometry></collision>
+        <collision><origin xyz="0.06 0 0.15" rpy="0 0 0"/><geometry><box size="0.014 0.025 0.05"/></geometry></collision>
+        <collision><origin xyz="0.054 0 0.195" rpy="0 -0.291457 0"/><geometry><box size="0.014 0.025 0.0417612"/></geometry></collision>
+        <collision><origin xyz="0.039 0 0.2325" rpy="0 -0.475011 0"/><geometry><box size="0.014 0.025 0.0393573"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- G-04 · Yema TPU 85A · 0.009 kg -->
+    <xacro:pieza nombre="g04_yema_3"
+                 padre="dedo_3_link"
+                 xyz="0.0263893 0 0.232969"
+                 rpy="0 -0.475011 0"
+                 malla="robot/g04_yema_3.stl"
+                 color="negro"
+                 masa="0.009"
+                 com="0 0 0"
+                 ixx="1.66875e-06" ixy="0" ixz="0" iyy="1.248e-06" iyz="0" izz="5.1675e-07">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.008 0.025 0.04"/></geometry></collision></colision>
+    </xacro:pieza>
+  </xacro:macro>
+</robot>
