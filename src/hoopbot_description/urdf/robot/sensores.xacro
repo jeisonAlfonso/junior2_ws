@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<!-- Sensores: LiDAR 3D Mid-360 en su mastil, LiDAR 2D bajo la nariz y camara OAK-D Pro.
+     Archivo generado por tools/build.py a partir de tools/piezas.py (medidas de la
+     Especificacion Rev A y masas del Diseno CAD v1). Si cambias una cota, cambiala en
+     piezas.py y vuelve a correr build.py: asi la malla, la masa y la inercia quedan iguales. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="robot_sensores">
+    <!-- R-10 · Mastil 30x30x2 · 0.25 kg -->
+    <xacro:pieza nombre="r10_mastil"
+                 padre="base_link"
+                 xyz="-0.31 -0.267 0.326"
+                 rpy="0 0 0"
+                 malla="robot/r10_mastil.stl"
+                 color="aluminio"
+                 masa="0.25"
+                 com="0 0 0"
+                 ixx="0.00370783" ixy="0" ixz="0" iyy="0.00370783" iyz="0" izz="6.56667e-05">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.03 0.03 0.42"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- R-11 · Escuadra del mastil (aprox) · 0.15 kg -->
+    <xacro:pieza nombre="r11_escuadra_mastil"
+                 padre="base_link"
+                 xyz="-0.263 -0.267 0.085"
+                 rpy="0 0 0"
+                 malla="robot/r11_escuadra_mastil.stl"
+                 color="aluminio"
+                 masa="0.15"
+                 com="-0.00957447 0.00957447 0"
+                 ixx="0.000294396" ixy="-1.66229e-05" ixz="0" iyy="0.000345508" iyz="0" izz="7.74042e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- R-12 · Placa del LiDAR 3D · 0.084 kg -->
+    <xacro:pieza nombre="r12_placa_lidar3d"
+                 padre="base_link"
+                 xyz="-0.31 -0.267 0.5255"
+                 rpy="0 0 0"
+                 malla="robot/r12_placa_lidar3d.stl"
+                 color="aluminio"
+                 masa="0.084"
+                 com="0 0 0.00974684"
+                 ixx="4.11279e-05" ixy="0" ixz="0" iyy="4.45624e-05" iyz="0" izz="7.84142e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-08 · LiDAR 3D Livox Mid-360 (65x65x60) · 0.27 kg -->
+    <xacro:pieza nombre="lidar3d_link"
+                 padre="base_link"
+                 xyz="-0.31 -0.267 0.57"
+                 rpy="0 0 0"
+                 malla="robot/lidar3d.stl"
+                 color="gris_oscuro"
+                 masa="0.27"
+                 com="0 0 -0.00318305"
+                 ixx="0.000158608" ixy="0" ixz="0" iyy="0.000158608" iyz="0" izz="0.000167562">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><box size="0.065 0.065 0.06"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- R-13 · Soporte de camara (PA12) · 0.077 kg -->
+    <xacro:pieza nombre="r13_soporte_camara"
+                 padre="base_link"
+                 xyz="0.3175 0 0.151"
+                 rpy="0 0 0"
+                 malla="robot/r13_soporte_camara.stl"
+                 color="negro"
+                 masa="0.077"
+                 com="-0.00454902 0 -0.00454902"
+                 ixx="3.41215e-05" ixy="0" ixz="2.64423e-06" iyy="1.16323e-05" iyz="0" izz="4.03941e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-10 · Camara de profundidad OAK-D Pro, 10 grados hacia abajo · 0.091 kg -->
+    <xacro:pieza nombre="camara_link"
+                 padre="base_link"
+                 xyz="0.318 0 0.162"
+                 rpy="0 0.174533 0"
+                 malla="robot/camara.stl"
+                 color="gris_oscuro"
+                 masa="0.091"
+                 com="0.000114582 0 0"
+                 ixx="7.81223e-05" ixy="0" ixz="0" iyy="1.05794e-05" iyz="0" izz="7.5611e-05">
+      <colision><collision><origin xyz="0.001 0 0" rpy="0 0 0"/><geometry><box size="0.0248 0.097 0.0295"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- R-14 · Soporte del LiDAR 2D con patin · 0.039 kg -->
+    <xacro:pieza nombre="r14_soporte_lidar2d"
+                 padre="base_link"
+                 xyz="0.326 0 -0.0505"
+                 rpy="0 0 0"
+                 malla="robot/r14_soporte_lidar2d.stl"
+                 color="aluminio"
+                 masa="0.039"
+                 com="0 0 -0.00320376"
+                 ixx="4.76733e-05" ixy="0" ixz="0" iyy="3.3486e-05" iyz="0" izz="5.99281e-05">
+      <colision><collision><origin xyz="0 0 -0.0195" rpy="0 0 0"/><geometry><box size="0.08 0.08 0.002"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-09 · LiDAR 2D RPLIDAR C1, colgado invertido; el marco esta en el plano de barrido · 0.11 kg -->
+    <xacro:pieza nombre="lidar2d_link"
+                 padre="base_link"
+                 xyz="0.326 0 -0.059"
+                 rpy="3.14159 0 0"
+                 malla="robot/lidar2d.stl"
+                 color="gris_oscuro"
+                 masa="0.11"
+                 com="0 0 -0.0121672"
+                 ixx="4.0319e-05" ixy="0" ixz="0" iyy="4.0319e-05" iyz="0" izz="5.02406e-05">
+      <colision/>
+    </xacro:pieza>
+  </xacro:macro>
+</robot>

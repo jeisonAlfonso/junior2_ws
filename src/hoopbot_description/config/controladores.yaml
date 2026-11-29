@@ -1,0 +1,57 @@
+# Controladores de ros2_control para el HoopBot en Gazebo.
+# Limites de la seccion 15.3 de la especificacion.
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+    brazo_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    garra_controller:
+      type: position_controllers/JointGroupPositionController
+
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["rueda_izq_joint"]
+    right_wheel_names: ["rueda_der_joint"]
+    wheel_separation: 0.580       # centros de rueda en y = +-0.290
+    wheel_radius: 0.100
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    enable_odom_tf: true
+    publish_rate: 50.0
+    cmd_vel_timeout: 0.5
+    pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+    # Tope de 2,5 m/s y aceleracion de 2,0 m/s^2 (frenado 3,0)
+    linear.x.max_velocity: 2.5
+    linear.x.min_velocity: -0.3   # reversa lenta
+    linear.x.max_acceleration: 2.0
+    linear.x.min_acceleration: -3.0
+    angular.z.max_velocity: 3.0
+    angular.z.min_velocity: -3.0
+    angular.z.max_acceleration: 6.0
+    angular.z.min_acceleration: -6.0
+
+brazo_controller:
+  ros__parameters:
+    joints: [j1, j2, j3, j4]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    allow_partial_joints_goal: true
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 0.0
+
+garra_controller:
+  ros__parameters:
+    joints: [dedo_1_joint, dedo_2_joint, dedo_3_joint]

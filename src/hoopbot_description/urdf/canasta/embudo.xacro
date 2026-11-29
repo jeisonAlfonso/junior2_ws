@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<!-- Collar, embudo, aro y puntales.
+     Archivo generado por tools/build.py a partir de tools/piezas.py (medidas de la
+     Especificacion Rev A y masas del Diseno CAD v1). Si cambias una cota, cambiala en
+     piezas.py y vuelve a correr build.py: asi la malla, la masa y la inercia quedan iguales. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="canasta_embudo">
+    <!-- C-14 · Collar D270 x 90 · 0.31 kg -->
+    <xacro:pieza nombre="c14_collar"
+                 padre="torreta_link"
+                 xyz="0 0 0.38"
+                 rpy="0 0 0"
+                 malla="canasta/c14_collar.stl"
+                 color="aluminio"
+                 masa="0.31"
+                 com="0 0 0"
+                 ixx="0.0030611" ixy="0" ixz="0" iyy="0.0030611" iyz="0" izz="0.0057037">
+      <colision><collision><geometry><mesh filename="package://hoopbot_description/meshes/canasta/c14_collar.stl"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-28 · Embudo de nailon, del collar al aro D1000 · 0.12 kg -->
+    <xacro:pieza nombre="c28_embudo"
+                 padre="torreta_link"
+                 xyz="0 0 0.644"
+                 rpy="0 0 0"
+                 malla="canasta/c28_embudo.stl"
+                 color="tela"
+                 masa="0.12"
+                 com="0 0 0.0415917"
+                 ixx="0.00979276" ixy="0" ixz="0" iyy="0.00979276" iyz="0" izz="0.0161638">
+      <colision><collision><geometry><mesh filename="package://hoopbot_description/meshes/canasta/c28_embudo.stl"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-29 · Aro de fleje D1000 · 0.2 kg -->
+    <xacro:pieza nombre="c29_aro"
+                 padre="torreta_link"
+                 xyz="0 0 0.863"
+                 rpy="0 0 0"
+                 malla="canasta/c29_aro.stl"
+                 color="acero"
+                 masa="0.2"
+                 com="0 0 0"
+                 ixx="0.0250866" ixy="0" ixz="0" iyy="0.0250866" iyz="0" izz="0.0501698">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-30 · Puntal D11 · 0.038 kg -->
+    <xacro:pieza nombre="c30_puntal_1"
+                 padre="torreta_link"
+                 xyz="0.163 0.2823 0.644"
+                 rpy="0 0 0"
+                 malla="canasta/c30_puntal_1.stl"
+                 color="aluminio"
+                 masa="0.038"
+                 com="0 2.42816e-05 0"
+                 ixx="0.000922741" ixy="-0.00018159" ixz="-0.00025231" iyy="0.000713059" iyz="-0.000437013" izz="0.000420375">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-31 · Zocalo de puntal · 0.009 kg -->
+    <xacro:pieza nombre="c31_zocalo_1"
+                 padre="torreta_link"
+                 xyz="0.073 0.1264 0.425"
+                 rpy="0 0 0"
+                 malla="canasta/c31_zocalo_1.stl"
+                 color="negro"
+                 masa="0.009"
+                 com="0 3.9709e-05 0"
+                 ixx="4.6875e-07" ixy="0" ixz="0" iyy="4.6875e-07" iyz="0" izz="6e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-30 · Puntal D11 · 0.038 kg -->
+    <xacro:pieza nombre="c30_puntal_2"
+                 padre="torreta_link"
+                 xyz="-0.326 0 0.644"
+                 rpy="0 0 0"
+                 malla="canasta/c30_puntal_2.stl"
+                 color="aluminio"
+                 masa="0.038"
+                 com="0 0 0"
+                 ixx="0.000608218" ixy="0" ixz="0.00050462" iyy="0.00102758" iyz="0" izz="0.000420375">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-31 · Zocalo de puntal · 0.009 kg -->
+    <xacro:pieza nombre="c31_zocalo_2"
+                 padre="torreta_link"
+                 xyz="-0.146 0 0.425"
+                 rpy="0 0 0"
+                 malla="canasta/c31_zocalo_2.stl"
+                 color="negro"
+                 masa="0.009"
+                 com="0 0 0"
+                 ixx="4.6875e-07" ixy="0" ixz="0" iyy="4.6875e-07" iyz="0" izz="6e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-30 · Puntal D11 · 0.038 kg -->
+    <xacro:pieza nombre="c30_puntal_3"
+                 padre="torreta_link"
+                 xyz="0.163 -0.2823 0.644"
+                 rpy="0 0 0"
+                 malla="canasta/c30_puntal_3.stl"
+                 color="aluminio"
+                 masa="0.038"
+                 com="0 -2.42816e-05 0"
+                 ixx="0.000922741" ixy="0.00018159" ixz="-0.00025231" iyy="0.000713059" iyz="0.000437013" izz="0.000420375">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-31 · Zocalo de puntal · 0.009 kg -->
+    <xacro:pieza nombre="c31_zocalo_3"
+                 padre="torreta_link"
+                 xyz="0.073 -0.1264 0.425"
+                 rpy="0 0 0"
+                 malla="canasta/c31_zocalo_3.stl"
+                 color="negro"
+                 masa="0.009"
+                 com="0 -3.9709e-05 0"
+                 ixx="4.6875e-07" ixy="0" ixz="0" iyy="4.6875e-07" iyz="0" izz="6e-07">
+      <colision/>
+    </xacro:pieza>
+  </xacro:macro>
+</robot>

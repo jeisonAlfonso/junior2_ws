@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<!-- Gazebo (Harmonic): friccion y sensores simulados, con los valores de la seccion 15 de la
+     especificacion. Los sensores publican en Gazebo y ros_gz_bridge los pasa a ROS 2
+     (ver config/puente_gz.yaml). -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="hoopbot_gazebo">
+
+    <!-- 15.4: rueda y piso, friccion 0,8 -->
+    <xacro:macro name="friccion" params="link mu">
+      <gazebo reference="${link}">
+        <mu1>${mu}</mu1>
+        <mu2>${mu}</mu2>
+      </gazebo>
+    </xacro:macro>
+    <xacro:friccion link="rueda_izq_link" mu="0.8"/>
+    <xacro:friccion link="rueda_der_link" mu="0.8"/>
+    <!-- Rodachines: esferas sin friccion (15.1) -->
+    <xacro:friccion link="rodachin_del_link" mu="0.0"/>
+    <xacro:friccion link="rodachin_tras_link" mu="0.0"/>
+    <!-- Balon y yemas de la garra: 0,8 -->
+    <xacro:friccion link="g04_yema_1" mu="0.8"/>
+    <xacro:friccion link="g04_yema_2" mu="0.8"/>
+    <xacro:friccion link="g04_yema_3" mu="0.8"/>
+
+    <!-- LiDAR 3D Mid-360: 360 grados, de -7 a 52 grados en vertical, 10 Hz, 0,1 a 40 m -->
+    <gazebo reference="lidar3d_link">
+      <sensor name="lidar3d" type="gpu_lidar">
+        <topic>lidar3d</topic>
+        <gz_frame_id>lidar3d_link</gz_frame_id>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>900</samples>
+              <min_angle>${-pi}</min_angle>
+              <max_angle>${pi}</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>32</samples>
+              <min_angle>${-7*pi/180}</min_angle>
+              <max_angle>${52*pi/180}</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.1</min>
+            <max>40.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.02</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+      <!-- La IMU del Mid-360 hace de IMU del robot (11.1) -->
+      <sensor name="imu" type="imu">
+        <topic>imu</topic>
+        <gz_frame_id>lidar3d_link</gz_frame_id>
+        <update_rate>200</update_rate>
+        <always_on>true</always_on>
+      </sensor>
+    </gazebo>
+
+    <!-- LiDAR 2D RPLIDAR C1: 180 grados al frente, 0,72 grados, 10 Hz, 12 m, ruido de 3 cm -->
+    <gazebo reference="lidar2d_link">
+      <sensor name="lidar2d" type="gpu_lidar">
+        <topic>scan</topic>
+        <gz_frame_id>lidar2d_link</gz_frame_id>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>251</samples>
+              <min_angle>${-pi/2}</min_angle>
+              <max_angle>${pi/2}</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.15</min>
+            <max>12.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.03</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+    </gazebo>
+
+    <!-- Camara de profundidad OAK-D Pro: color y profundidad a 30 Hz -->
+    <gazebo reference="camara_link">
+      <sensor name="camara" type="rgbd_camera">
+        <topic>camara</topic>
+        <gz_frame_id>camara_optical_frame</gz_frame_id>
+        <update_rate>30</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.2</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>400</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.2</near>
+            <far>12.0</far>
+          </clip>
+          <depth_camera>
+            <clip>
+              <near>0.2</near>
+              <far>12.0</far>
+            </clip>
+          </depth_camera>
+        </camera>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>

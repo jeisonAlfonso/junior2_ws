@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!-- ros2_control del HoopBot en Gazebo (gz_ros2_control).
+     Ruedas: comando de velocidad (diff_drive_controller).
+     Brazo J1..J4: comando de posicion (joint_trajectory_controller), arranca en la pose "Transportar"
+     de la tabla 7.3 de la especificacion.
+     Dedos: comando de posicion (0 = cerrada, 0.26 rad = abierta, 15 grados).
+     Los controladores y sus parametros estan en config/controladores.yaml. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="junta_rueda" params="nombre">
+    <joint name="${nombre}">
+      <command_interface name="velocity">
+        <param name="min">-25</param>
+        <param name="max">25</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="junta_posicion" params="nombre inicial">
+    <joint name="${nombre}">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">${inicial}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="hoopbot_ros2_control">
+    <ros2_control name="HoopBotGazebo" type="system">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </hardware>
+      <xacro:junta_rueda nombre="rueda_izq_joint"/>
+      <xacro:junta_rueda nombre="rueda_der_joint"/>
+      <!-- Pose Transportar: J2 -67.1, J3 142.8, J4 19.3 grados -->
+      <xacro:junta_posicion nombre="j1" inicial="0.0"/>
+      <xacro:junta_posicion nombre="j2" inicial="${-67.1*pi/180}"/>
+      <xacro:junta_posicion nombre="j3" inicial="${142.8*pi/180}"/>
+      <xacro:junta_posicion nombre="j4" inicial="${19.3*pi/180}"/>
+      <xacro:junta_posicion nombre="dedo_1_joint" inicial="0.0"/>
+      <xacro:junta_posicion nombre="dedo_2_joint" inicial="0.0"/>
+      <xacro:junta_posicion nombre="dedo_3_joint" inicial="0.0"/>
+    </ros2_control>
+
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(find hoopbot_description)/config/controladores.yaml</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+</robot>

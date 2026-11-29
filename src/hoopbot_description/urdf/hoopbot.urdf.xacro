@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!-- HoopBot v4: robot recolector de rebotes (Rev A + Diseno CAD v1).
+     Ejes: X adelante, Y izquierda, Z arriba. Unidades: m, kg, rad.
+     base_footprint en el piso bajo el centro del eje de las ruedas; base_link 0,100 m mas arriba.
+
+     Cada archivo de urdf/robot/ trae un macro con una pieza por cada plano del CAD.
+     Aqui solo se ensamblan, en el orden del arbol: chasis -> ruedas -> sensores -> brazo -> garra. -->
+<robot name="hoopbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find hoopbot_description)/urdf/comun/materiales.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/comun/pieza.xacro"/>
+
+  <xacro:include filename="$(find hoopbot_description)/urdf/robot/chasis.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/robot/electronica.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/robot/ruedas.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/robot/sensores.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/robot/brazo.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/robot/garra.xacro"/>
+
+  <xacro:include filename="$(find hoopbot_description)/urdf/robot/ros2_control.xacro"/>
+  <xacro:include filename="$(find hoopbot_description)/urdf/robot/gazebo.xacro"/>
+
+  <!-- Marco en el piso (lo usan Nav2 y el diff drive) -->
+  <link name="base_footprint"/>
+
+  <xacro:robot_chasis/>
+  <xacro:robot_electronica/>
+  <xacro:robot_ruedas/>
+  <xacro:robot_sensores/>
+  <xacro:robot_brazo/>
+  <xacro:robot_garra/>
+
+  <!-- Marco optico de la camara (Z hacia adelante, X a la derecha), como lo espera ROS -->
+  <link name="camara_optical_frame"/>
+  <joint name="camara_optical_joint" type="fixed">
+    <parent link="camara_link"/>
+    <child link="camara_optical_frame"/>
+    <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <!-- Centro del balon cuando esta en la garra (a 0,259 m de J4) -->
+  <link name="balon_tcp"/>
+  <joint name="balon_tcp_joint" type="fixed">
+    <parent link="garra_link"/>
+    <child link="balon_tcp"/>
+    <origin xyz="0 0 0.259" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:hoopbot_ros2_control/>
+  <xacro:hoopbot_gazebo/>
+</robot>

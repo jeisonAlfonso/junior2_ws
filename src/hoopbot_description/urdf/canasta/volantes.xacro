@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<!-- Volantes lanzadores (giran) y sus soportes.
+     Archivo generado por tools/build.py a partir de tools/piezas.py (medidas de la
+     Especificacion Rev A y masas del Diseno CAD v1). Si cambias una cota, cambiala en
+     piezas.py y vuelve a correr build.py: asi la malla, la masa y la inercia quedan iguales. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="canasta_volantes">
+    <!-- C-15 · Soporte de volante (aprox) · 0.091 kg -->
+    <xacro:pieza nombre="c15_soporte_volante_izq"
+                 padre="torreta_link"
+                 xyz="0.11 0.211 0.1325"
+                 rpy="0 0 0"
+                 malla="canasta/c15_soporte_volante_izq.stl"
+                 color="aluminio"
+                 masa="0.091"
+                 com="0 0 0"
+                 ixx="0.000191836" ixy="0" ixz="0" iyy="0.000219014" iyz="0" izz="2.74213e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-18 · Apoyo superior de volante (aprox) · 0.098 kg -->
+    <xacro:pieza nombre="c18_apoyo_sup_volante_izq"
+                 padre="torreta_link"
+                 xyz="0.11 0.1815 0.21"
+                 rpy="0 0 0"
+                 malla="canasta/c18_apoyo_sup_volante_izq.stl"
+                 color="aluminio"
+                 masa="0.098"
+                 com="0 0 0"
+                 ixx="3.25442e-05" ixy="0" ixz="0" iyy="2.95307e-05" iyz="0" izz="6.18135e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-16 · Manguito de volante · 0.26 kg -->
+    <xacro:pieza nombre="volante_izq_link"
+                 padre="torreta_link"
+                 xyz="0.11 0.159 0.178"
+                 rpy="0 0 0"
+                 malla="canasta/volante_izq.stl"
+                 color="aluminio"
+                 masa="0.26"
+                 com="0 0 0"
+                 ixx="0.000235777" ixy="0" ixz="0" iyy="0.000235777" iyz="0" izz="0.000363221"
+                 tipo="continuous"
+                 eje="0 0 1"
+                 junta="volante_izq_joint"
+                 esfuerzo="5" vel="150">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.045" length="0.05"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-17 · Banda de poliuretano · 0.073 kg -->
+    <xacro:pieza nombre="c17_banda_volante_izq"
+                 padre="volante_izq_link"
+                 xyz="0 0 0"
+                 rpy="0 0 0"
+                 malla="canasta/c17_banda_volante_izq.stl"
+                 color="negro"
+                 masa="0.073"
+                 com="0 0 0"
+                 ixx="8.50164e-05" ixy="0" ixz="0" iyy="8.50164e-05" iyz="0" izz="0.000139616">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-30 · Motor 6354 190 KV (outrunner) · 0.6 kg -->
+    <xacro:pieza nombre="motor_volante_izq"
+                 padre="volante_izq_link"
+                 xyz="0 0 0"
+                 rpy="0 0 0"
+                 malla="canasta/motor_volante_izq.stl"
+                 color="gris_oscuro"
+                 masa="0.6"
+                 com="0 0 -0.000138428"
+                 ixx="0.000313233" ixy="0" ixz="0" iyy="0.000313233" iyz="0" izz="0.000283705">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-15 · Soporte de volante (aprox) · 0.091 kg -->
+    <xacro:pieza nombre="c15_soporte_volante_der"
+                 padre="torreta_link"
+                 xyz="0.11 -0.211 0.1325"
+                 rpy="0 0 0"
+                 malla="canasta/c15_soporte_volante_der.stl"
+                 color="aluminio"
+                 masa="0.091"
+                 com="0 0 0"
+                 ixx="0.000191836" ixy="0" ixz="0" iyy="0.000219014" iyz="0" izz="2.74213e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-18 · Apoyo superior de volante (aprox) · 0.098 kg -->
+    <xacro:pieza nombre="c18_apoyo_sup_volante_der"
+                 padre="torreta_link"
+                 xyz="0.11 -0.1815 0.21"
+                 rpy="0 0 0"
+                 malla="canasta/c18_apoyo_sup_volante_der.stl"
+                 color="aluminio"
+                 masa="0.098"
+                 com="0 0 0"
+                 ixx="3.25442e-05" ixy="0" ixz="0" iyy="2.95307e-05" iyz="0" izz="6.18135e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-16 · Manguito de volante · 0.26 kg -->
+    <xacro:pieza nombre="volante_der_link"
+                 padre="torreta_link"
+                 xyz="0.11 -0.159 0.178"
+                 rpy="0 0 0"
+                 malla="canasta/volante_der.stl"
+                 color="aluminio"
+                 masa="0.26"
+                 com="0 0 0"
+                 ixx="0.000235777" ixy="0" ixz="0" iyy="0.000235777" iyz="0" izz="0.000363221"
+                 tipo="continuous"
+                 eje="0 0 1"
+                 junta="volante_der_joint"
+                 esfuerzo="5" vel="150">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.045" length="0.05"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-17 · Banda de poliuretano · 0.073 kg -->
+    <xacro:pieza nombre="c17_banda_volante_der"
+                 padre="volante_der_link"
+                 xyz="0 0 0"
+                 rpy="0 0 0"
+                 malla="canasta/c17_banda_volante_der.stl"
+                 color="negro"
+                 masa="0.073"
+                 com="0 0 0"
+                 ixx="8.50164e-05" ixy="0" ixz="0" iyy="8.50164e-05" iyz="0" izz="0.000139616">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-30 · Motor 6354 190 KV (outrunner) · 0.6 kg -->
+    <xacro:pieza nombre="motor_volante_der"
+                 padre="volante_der_link"
+                 xyz="0 0 0"
+                 rpy="0 0 0"
+                 malla="canasta/motor_volante_der.stl"
+                 color="gris_oscuro"
+                 masa="0.6"
+                 com="0 0 -0.000138428"
+                 ixx="0.000313233" ixy="0" ixz="0" iyy="0.000313233" iyz="0" izz="0.000283705">
+      <colision/>
+    </xacro:pieza>
+  </xacro:macro>
+</robot>

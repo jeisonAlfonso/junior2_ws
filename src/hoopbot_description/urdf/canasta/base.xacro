@@ -1,0 +1,177 @@
+<?xml version="1.0"?>
+<!-- Base fija de la canasta: placa, patas, conos de acople y rodamiento de giro.
+     Archivo generado por tools/build.py a partir de tools/piezas.py (medidas de la
+     Especificacion Rev A y masas del Diseno CAD v1). Si cambias una cota, cambiala en
+     piezas.py y vuelve a correr build.py: asi la malla, la masa y la inercia quedan iguales. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="canasta_base">
+    <!-- C-01 · Placa base · 2.55 kg -->
+    <xacro:pieza nombre="canasta_base_link"
+                 padre="canasta_footprint"
+                 xyz="0 0 0"
+                 rpy="0 0 0"
+                 malla="canasta/canasta_base.stl"
+                 color="aluminio"
+                 masa="2.55"
+                 com="0 0 0.013"
+                 ixx="0.0411476" ixy="0" ixz="0" iyy="0.0411476" iyz="0" izz="0.08228">
+      <colision><collision><origin xyz="0 0 0.013" rpy="0 0 0"/><geometry><box size="0.44 0.44 0.006"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-44 · Pata de caucho · 0.02 kg -->
+    <xacro:pieza nombre="pata_tras_der"
+                 padre="canasta_base_link"
+                 xyz="-0.19 -0.19 0.005"
+                 rpy="0 0 0"
+                 malla="canasta/pata_tras_der.stl"
+                 color="negro"
+                 masa="0.02"
+                 com="0 0 0"
+                 ixx="1.28986e-06" ixy="0" ixz="0" iyy="1.28986e-06" iyz="0" izz="2.24639e-06">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.01"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-44 · Pata de caucho · 0.02 kg -->
+    <xacro:pieza nombre="pata_tras_izq"
+                 padre="canasta_base_link"
+                 xyz="-0.19 0.19 0.005"
+                 rpy="0 0 0"
+                 malla="canasta/pata_tras_izq.stl"
+                 color="negro"
+                 masa="0.02"
+                 com="0 0 0"
+                 ixx="1.28986e-06" ixy="0" ixz="0" iyy="1.28986e-06" iyz="0" izz="2.24639e-06">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.01"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-44 · Pata de caucho · 0.02 kg -->
+    <xacro:pieza nombre="pata_del_der"
+                 padre="canasta_base_link"
+                 xyz="0.19 -0.19 0.005"
+                 rpy="0 0 0"
+                 malla="canasta/pata_del_der.stl"
+                 color="negro"
+                 masa="0.02"
+                 com="0 0 0"
+                 ixx="1.28986e-06" ixy="0" ixz="0" iyy="1.28986e-06" iyz="0" izz="2.24639e-06">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.01"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- K-44 · Pata de caucho · 0.02 kg -->
+    <xacro:pieza nombre="pata_del_izq"
+                 padre="canasta_base_link"
+                 xyz="0.19 0.19 0.005"
+                 rpy="0 0 0"
+                 malla="canasta/pata_del_izq.stl"
+                 color="negro"
+                 masa="0.02"
+                 com="0 0 0"
+                 ixx="1.28986e-06" ixy="0" ixz="0" iyy="1.28986e-06" iyz="0" izz="2.24639e-06">
+      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.015" length="0.01"/></geometry></collision></colision>
+    </xacro:pieza>
+    <!-- C-32 · Cono de acople (posicion aprox) · 0.006 kg -->
+    <xacro:pieza nombre="c32_cono_tras_der"
+                 padre="canasta_base_link"
+                 xyz="-0.14 -0.18 0.0055"
+                 rpy="0 0 0"
+                 malla="canasta/c32_cono_tras_der.stl"
+                 color="blanco"
+                 masa="0.006"
+                 com="0 0 0.00138462"
+                 ixx="2.40576e-07" ixy="0" ixz="0" iyy="2.40576e-07" iyz="0" izz="4.18174e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-32 · Cono de acople (posicion aprox) · 0.006 kg -->
+    <xacro:pieza nombre="c32_cono_tras_izq"
+                 padre="canasta_base_link"
+                 xyz="-0.14 0.18 0.0055"
+                 rpy="0 0 0"
+                 malla="canasta/c32_cono_tras_izq.stl"
+                 color="blanco"
+                 masa="0.006"
+                 com="0 0 0.00138462"
+                 ixx="2.40576e-07" ixy="0" ixz="0" iyy="2.40576e-07" iyz="0" izz="4.18174e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-32 · Cono de acople (posicion aprox) · 0.006 kg -->
+    <xacro:pieza nombre="c32_cono_del_der"
+                 padre="canasta_base_link"
+                 xyz="0.14 -0.18 0.0055"
+                 rpy="0 0 0"
+                 malla="canasta/c32_cono_del_der.stl"
+                 color="blanco"
+                 masa="0.006"
+                 com="0 0 0.00138462"
+                 ixx="2.40576e-07" ixy="0" ixz="0" iyy="2.40576e-07" iyz="0" izz="4.18174e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-32 · Cono de acople (posicion aprox) · 0.006 kg -->
+    <xacro:pieza nombre="c32_cono_del_izq"
+                 padre="canasta_base_link"
+                 xyz="0.14 0.18 0.0055"
+                 rpy="0 0 0"
+                 malla="canasta/c32_cono_del_izq.stl"
+                 color="blanco"
+                 masa="0.006"
+                 com="0 0 0.00138462"
+                 ixx="2.40576e-07" ixy="0" ixz="0" iyy="2.40576e-07" iyz="0" izz="4.18174e-07">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-02 · Cubo del rodamiento · 0.2 kg -->
+    <xacro:pieza nombre="c02_cubo_rodamiento"
+                 padre="canasta_base_link"
+                 xyz="0 0 0.025"
+                 rpy="0 0 0"
+                 malla="canasta/c02_cubo_rodamiento.stl"
+                 color="aluminio"
+                 masa="0.2"
+                 com="0 0 -0.00272463"
+                 ixx="0.000194181" ixy="0" ixz="0" iyy="0.000194181" iyz="0" izz="0.000376899">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-04 · Reten interior · 0.029 kg -->
+    <xacro:pieza nombre="c04_reten_interior"
+                 padre="canasta_base_link"
+                 xyz="0 0 0.0355"
+                 rpy="0 0 0"
+                 malla="canasta/c04_reten_interior.stl"
+                 color="aluminio"
+                 masa="0.029"
+                 com="0 0 0"
+                 ixx="3.19357e-05" ixy="0" ixz="0" iyy="3.19357e-05" iyz="0" izz="6.38279e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-34 · Rodamiento 6820-2RS · 0.3 kg -->
+    <xacro:pieza nombre="rodamiento_6820_link"
+                 padre="canasta_base_link"
+                 xyz="0 0 0.0275"
+                 rpy="0 0 0"
+                 malla="canasta/rodamiento_6820.stl"
+                 color="acero"
+                 masa="0.3"
+                 com="0 0 0"
+                 ixx="0.000483923" ixy="0" ixz="0" iyy="0.000483923" iyz="0" izz="0.000959395">
+      <colision/>
+    </xacro:pieza>
+    <!-- K-33G · Servo de giro XM430-W350 · 0.082 kg -->
+    <xacro:pieza nombre="servo_giro_link"
+                 padre="canasta_base_link"
+                 xyz="0 0 0.0392"
+                 rpy="0 0 0"
+                 malla="canasta/servo_giro.stl"
+                 color="negro"
+                 masa="0.082"
+                 com="0 0 5e-05"
+                 ixx="2.26747e-05" ixy="0" ixz="0" iyy="2.03257e-05" iyz="0" izz="1.34497e-05">
+      <colision/>
+    </xacro:pieza>
+    <!-- C-07 · Soporte del servo de giro (aprox) · 0.048 kg -->
+    <xacro:pieza nombre="c07_soporte_servo_giro"
+                 padre="canasta_base_link"
+                 xyz="0 0 0.021"
+                 rpy="0 0 0"
+                 malla="canasta/c07_soporte_servo_giro.stl"
+                 color="aluminio"
+                 masa="0.048"
+                 com="0 0 0"
+                 ixx="9.232e-06" ixy="0" ixz="0" iyy="6.416e-06" iyz="0" izz="1.5616e-05">
+      <colision/>
+    </xacro:pieza>
+  </xacro:macro>
+</robot>

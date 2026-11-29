@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!-- Cancha FIBA de 28 x 15 m con su zona exterior. Origen en el centro de la cancha, sobre el piso. -->
+<sdf version="1.9">
+  <model name="cancha_baloncesto">
+    <static>true</static>
+    <link name="piso">
+      <collision name="piso">
+        <geometry><plane><normal>0 0 1</normal><size>40 26</size></plane></geometry>
+        <surface>
+          <friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction>
+          <bounce><restitution_coefficient>0.77</restitution_coefficient><threshold>0.05</threshold></bounce>
+        </surface>
+      </collision>
+      <!-- zona exterior, madera mas oscura -->
+      <visual name="exterior">
+        <pose>0 0 -0.0005 0 0 0</pose>
+        <geometry><plane><normal>0 0 1</normal><size>40 26</size></plane></geometry>
+        <material><ambient>0.45 0.25 0.12 1</ambient><diffuse>0.55 0.32 0.16 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <!-- cancha de juego, madera clara -->
+      <visual name="madera">
+        <pose>0 0 0.0002 0 0 0</pose>
+        <geometry><plane><normal>0 0 1</normal><size>28 15</size></plane></geometry>
+        <material><ambient>0.78 0.58 0.36 1</ambient><diffuse>0.86 0.66 0.42 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+      </visual>
+      <!-- zonas restringidas pintadas -->
+      <visual name="zona_izq">
+        <pose>-11.1 0 0.0004 0 0 0</pose>
+        <geometry><box><size>5.8 4.9 0.0002</size></box></geometry>
+        <material><ambient>0.55 0.10 0.10 1</ambient><diffuse>0.70 0.15 0.12 1</diffuse></material>
+      </visual>
+      <visual name="zona_der">
+        <pose>11.1 0 0.0004 0 0 0</pose>
+        <geometry><box><size>5.8 4.9 0.0002</size></box></geometry>
+        <material><ambient>0.55 0.10 0.10 1</ambient><diffuse>0.70 0.15 0.12 1</diffuse></material>
+      </visual>
+      <visual name="lineas">
+        <pose>0 0 0.0003 0 0 0</pose>
+        <geometry><mesh><uri>model://cancha_baloncesto/meshes/lineas.stl</uri></mesh></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse></material>
+      </visual>
+    </link>
+    <!-- muros del coliseo -->
+    <link name="muros">
+      <collision name="norte"><pose>0 13 1.5 0 0 0</pose><geometry><box><size>40 0.2 3</size></box></geometry></collision>
+      <visual name="norte"><pose>0 13 1.5 0 0 0</pose><geometry><box><size>40 0.2 3</size></box></geometry>
+        <material><ambient>0.6 0.62 0.66 1</ambient><diffuse>0.7 0.72 0.76 1</diffuse></material></visual>
+      <collision name="sur"><pose>0 -13 1.5 0 0 0</pose><geometry><box><size>40 0.2 3</size></box></geometry></collision>
+      <visual name="sur"><pose>0 -13 1.5 0 0 0</pose><geometry><box><size>40 0.2 3</size></box></geometry>
+        <material><ambient>0.6 0.62 0.66 1</ambient><diffuse>0.7 0.72 0.76 1</diffuse></material></visual>
+      <collision name="este"><pose>20 0 1.5 0 0 0</pose><geometry><box><size>0.2 26 3</size></box></geometry></collision>
+      <visual name="este"><pose>20 0 1.5 0 0 0</pose><geometry><box><size>0.2 26 3</size></box></geometry>
+        <material><ambient>0.6 0.62 0.66 1</ambient><diffuse>0.7 0.72 0.76 1</diffuse></material></visual>
+      <collision name="oeste"><pose>-20 0 1.5 0 0 0</pose><geometry><box><size>0.2 26 3</size></box></geometry></collision>
+      <visual name="oeste"><pose>-20 0 1.5 0 0 0</pose><geometry><box><size>0.2 26 3</size></box></geometry>
+        <material><ambient>0.6 0.62 0.66 1</ambient><diffuse>0.7 0.72 0.76 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

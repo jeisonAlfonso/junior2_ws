@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- Colores de las piezas (RViz y Gazebo los leen igual). -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <material name="aluminio"><color rgba="0.75 0.76 0.78 1"/></material>
+  <material name="gris_claro"><color rgba="0.88 0.88 0.90 1"/></material>
+  <material name="gris_oscuro"><color rgba="0.25 0.25 0.28 1"/></material>
+  <material name="negro"><color rgba="0.08 0.08 0.08 1"/></material>
+  <material name="naranja"><color rgba="0.95 0.45 0.10 1"/></material>
+  <material name="amarillo"><color rgba="0.95 0.80 0.10 1"/></material>
+  <material name="ambar"><color rgba="1.0 0.6 0.0 1"/></material>
+  <material name="rojo"><color rgba="0.85 0.08 0.08 1"/></material>
+  <material name="rojo_oscuro"><color rgba="0.45 0.08 0.08 1"/></material>
+  <material name="azul"><color rgba="0.15 0.30 0.70 1"/></material>
+  <material name="verde"><color rgba="0.10 0.50 0.20 1"/></material>
+  <material name="blanco"><color rgba="0.95 0.95 0.95 1"/></material>
+  <material name="acero"><color rgba="0.55 0.56 0.58 1"/></material>
+  <material name="tela"><color rgba="0.10 0.20 0.55 1"/></material>
+</robot>

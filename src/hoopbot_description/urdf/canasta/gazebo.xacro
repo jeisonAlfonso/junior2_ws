@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!-- Gazebo para la canasta (15.6: basta modelarla como obstaculo con torreta giratoria).
+     Se controla con plugins de Gazebo (sin ros2_control), y ros_gz_bridge pasa los topicos:
+       /canasta/torreta/cmd_pos      std_msgs/Float64  angulo de la torreta (rad)
+       /canasta/volante_izq/cmd_vel  std_msgs/Float64  velocidad del volante (rad/s, hasta 150)
+       /canasta/volante_der/cmd_vel  std_msgs/Float64
+       /canasta/joint_states         sensor_msgs/JointState -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="canasta_gazebo">
+    <gazebo reference="c10_revestimiento_eva">
+      <mu1>0.6</mu1>
+      <mu2>0.6</mu2>
+    </gazebo>
+    <gazebo reference="volante_izq_link">
+      <mu1>0.9</mu1>
+      <mu2>0.9</mu2>
+    </gazebo>
+    <gazebo reference="volante_der_link">
+      <mu1>0.9</mu1>
+      <mu2>0.9</mu2>
+    </gazebo>
+
+    <gazebo>
+      <plugin filename="gz-sim-joint-position-controller-system"
+              name="gz::sim::systems::JointPositionController">
+        <joint_name>torreta_joint</joint_name>
+        <topic>/canasta/torreta/cmd_pos</topic>
+        <p_gain>40</p_gain>
+        <i_gain>0.5</i_gain>
+        <d_gain>4</d_gain>
+        <cmd_max>10.6</cmd_max>
+        <cmd_min>-10.6</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+        <joint_name>volante_izq_joint</joint_name>
+        <topic>/canasta/volante_izq/cmd_vel</topic>
+      </plugin>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+        <joint_name>volante_der_joint</joint_name>
+        <topic>/canasta/volante_der/cmd_vel</topic>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        <topic>/canasta/joint_states</topic>
+      </plugin>
+    </gazebo>
+
+    <!-- Camara de la canasta: busca al jugador, 15 grados hacia arriba -->
+    <gazebo reference="camara_canasta_link">
+      <sensor name="camara_canasta" type="camera">
+        <topic>canasta/camara/image</topic>
+        <gz_frame_id>camara_canasta_optical_frame</gz_frame_id>
+        <update_rate>15</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <camera_info_topic>canasta/camara/camera_info</camera_info_topic>
+          <horizontal_fov>1.2</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>400</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.2</near>
+            <far>20.0</far>
+          </clip>
+        </camera>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>
