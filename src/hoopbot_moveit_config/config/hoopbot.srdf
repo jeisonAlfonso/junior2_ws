@@ -488,4 +488,6 @@
     <disable_collisions link1="rodachin_tras_link" link2="rueda_der_link" reason="Never"/>
     <disable_collisions link1="rodachin_tras_link" link2="rueda_izq_link" reason="Never"/>
     <disable_collisions link1="rueda_der_link" link2="rueda_izq_link" reason="Never"/>
+    <!-- A mano: el actuador de J3 mueve el eslabon 2; con J3 muy doblado (transportar) las cajas de colision se tocan -->
+    <disable_collisions link1="actuador_j3_link" link2="eslabon2_link" reason="Adjacent"/>
 </robot>
