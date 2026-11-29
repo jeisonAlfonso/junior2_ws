@@ -379,7 +379,7 @@ def canasta():
     a(Pieza("C-08", "c08_plato_arrastre", T, [cyl(30, 5, (0, 0, 65))], 0.036, "aluminio", col="none",
             desc="Plato de arrastre"))
     for x in (-50, 15.7):
-        for y in (-150, 150):
+        for y in (-45, 45):  # 8.3: columnas en (-50, +-45) y (20, +-45), alrededor del servo
             top = 80 + x * T4 - 3
             a(Pieza("C-33", f"c33_columna_{'a' if x < 0 else 'b'}_{'izq' if y > 0 else 'der'}", T,
                     [cyl(4.6, top - 41, (x, y, (41 + top) / 2))], 0.004, "aluminio", col="none",
@@ -413,7 +413,7 @@ def canasta():
         # volantes (giran)
         g = f"volante_{lado}_link"
         a(Pieza("C-16", g, g, [tube(42.5, 31.5, 50)], 0.26, "aluminio", marco=np.array([0, 0, 0]),
-                local=True, col=[("cyl", (45, 50), (0, 0, 0))], desc="Manguito de volante"))
+                local=True, col="none", desc="Manguito de volante (sin colision: el pase se simula dandole velocidad al balon, seccion 15.6)"))
         a(Pieza("C-17", f"c17_banda_volante_{lado}", g, [tube(45, 42.5, 50)], 0.073, "negro",
                 marco=np.array([0, 0, 0]), local=True, col="none", desc="Banda de poliuretano"))
         a(Pieza("K-30", f"motor_volante_{lado}", g, [cyl(31.5, 50), cyl(4, 150, (0, 0, -3))], 0.60,
@@ -461,18 +461,22 @@ def canasta():
         a(Pieza("C-31", f"c31_zocalo_{i}", T,
                 [box(20, 20, 15, (146 * np.cos(psi * D), 146 * np.sin(psi * D), 462), rpy=(0, 0, psi * D))],
                 0.009, "negro", col="none", desc="Zocalo de puntal"))
-    a(Pieza("C-34", "c34_bandeja_bateria", T, [box_lim(-197, -127, 75, 215, 375, 376.5)], 0.15, "aluminio",
-            col="none", desc="Bandeja de bateria (posicion aprox)"))
-    a(Pieza("K-39P", "bateria_canasta_link", T, [box_lim(-195, -129, 77, 213, 376.5, 421.5)], 1.00, "azul",
+    # 8.3 "Bajo el piso": bateria en (105, 0, 55) y un VESC a cada lado en (100, +-140, 53,5).
+    # Bandeja de 150 x 140 x 28 por dentro; la bateria 6S2P (21700 acostadas) mide unos 140 x 126 x 22.
+    a(Pieza("C-34", "c34_bandeja_bateria", T, [box_lim(30, 180, -71.5, 71.5, 42.5, 44),
+                                               box_lim(30, 180, 70, 71.5, 44, 72),
+                                               box_lim(30, 180, -71.5, -70, 44, 72)], 0.15, "aluminio",
+            col="none", desc="Bandeja de bateria, bajo el piso del tunel"))
+    a(Pieza("K-39P", "bateria_canasta_link", T, [box_lim(35, 175, -63, 63, 44, 66)], 1.00, "azul",
             col="none", desc="Bateria 6S2P"))
     a(Pieza("K-36P", "caja_electronica_1", T, [box_lim(-197, -127, -195, -95, 375, 425)], 0.40, "gris_oscuro",
             col="none", desc="Caja de electronica (Raspberry Pi 5)"))
     a(Pieza("K-36P", "caja_electronica_2", T, [box_lim(130, 200, 100, 200, 375, 425)], 0.40, "gris_oscuro",
             col="none", desc="Caja de electronica"))
-    a(Pieza("K-31", "vesc_1", T, [box_lim(145, 185, -180, -120, 375, 390)], 0.10, "rojo_oscuro",
-            col="none", desc="Controlador VESC"))
-    a(Pieza("K-31", "vesc_2", T, [box_lim(145, 185, -180, -120, 390, 405)], 0.10, "rojo_oscuro",
-            col="none", desc="Controlador VESC"))
+    a(Pieza("K-31", "vesc_1", T, [box_lim(80, 120, -170, -110, 46, 61)], 0.10, "rojo_oscuro",
+            col="none", desc="Controlador VESC del volante derecho, bajo el piso"))
+    a(Pieza("K-31", "vesc_2", T, [box_lim(80, 120, 110, 170, 46, 61)], 0.10, "rojo_oscuro",
+            col="none", desc="Controlador VESC del volante izquierdo, bajo el piso"))
     a(Pieza("C-35", "c35_soporte_camara", T, [box_lim(165, 200, -30, 30, 375, 378)], 0.042, "negro",
             col="none", desc="Soporte de camara, 15 grados hacia arriba"))
     a(Pieza("K-37", "camara_canasta_link", T, [box(22.8, 97, 29.5), cyl(6, 2, (12.4, 37.5, 0), "x"),

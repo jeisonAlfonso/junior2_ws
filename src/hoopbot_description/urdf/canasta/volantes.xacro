@@ -29,7 +29,7 @@
                  ixx="3.25442e-05" ixy="0" ixz="0" iyy="2.95307e-05" iyz="0" izz="6.18135e-05">
       <colision/>
     </xacro:pieza>
-    <!-- C-16 · Manguito de volante · 0.26 kg -->
+    <!-- C-16 · Manguito de volante (sin colision: el pase se simula dandole velocidad al balon, seccion 15.6) · 0.26 kg -->
     <xacro:pieza nombre="volante_izq_link"
                  padre="torreta_link"
                  xyz="0.11 0.159 0.178"
@@ -43,7 +43,7 @@
                  eje="0 0 1"
                  junta="volante_izq_joint"
                  esfuerzo="5" vel="150">
-      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.045" length="0.05"/></geometry></collision></colision>
+      <colision/>
     </xacro:pieza>
     <!-- C-17 · Banda de poliuretano · 0.073 kg -->
     <xacro:pieza nombre="c17_banda_volante_izq"
@@ -93,7 +93,7 @@
                  ixx="3.25442e-05" ixy="0" ixz="0" iyy="2.95307e-05" iyz="0" izz="6.18135e-05">
       <colision/>
     </xacro:pieza>
-    <!-- C-16 · Manguito de volante · 0.26 kg -->
+    <!-- C-16 · Manguito de volante (sin colision: el pase se simula dandole velocidad al balon, seccion 15.6) · 0.26 kg -->
     <xacro:pieza nombre="volante_der_link"
                  padre="torreta_link"
                  xyz="0.11 -0.159 0.178"
@@ -107,7 +107,7 @@
                  eje="0 0 1"
                  junta="volante_der_joint"
                  esfuerzo="5" vel="150">
-      <colision><collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.045" length="0.05"/></geometry></collision></colision>
+      <colision/>
     </xacro:pieza>
     <!-- C-17 · Banda de poliuretano · 0.073 kg -->
     <xacro:pieza nombre="c17_banda_volante_der"

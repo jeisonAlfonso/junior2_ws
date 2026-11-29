@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SRDF del HoopBot para MoveIt 2. Formato del MoveIt Setup Assistant: se puede abrir con
+     ros2 launch moveit_setup_assistant setup_assistant.launch.py
+     Poses de la tabla 7.3 de la especificacion (J2 desde la vertical, J3 y J4 relativos). -->
+<robot name="hoopbot">
+    <!-- Brazo de 4 ejes: de la base hasta el centro del balon en la garra -->
+    <group name="brazo">
+        <chain base_link="base_link" tip_link="balon_tcp"/>
+    </group>
+    <!-- Garra de 3 dedos -->
+    <group name="garra">
+        <joint name="dedo_1_joint"/>
+        <joint name="dedo_2_joint"/>
+        <joint name="dedo_3_joint"/>
+    </group>
+
+    <group_state name="transportar" group="brazo">
+        <joint name="j1" value="0"/>
+        <joint name="j2" value="-1.171"/>
+        <joint name="j3" value="2.492"/>
+        <joint name="j4" value="0.337"/>
+    </group_state>
+    <group_state name="recoger_cerca" group="brazo">
+        <joint name="j1" value="0"/>
+        <joint name="j2" value="0.691"/>
+        <joint name="j3" value="2.044"/>
+        <joint name="j4" value="0.407"/>
+    </group_state>
+    <group_state name="recoger_lejos" group="brazo">
+        <joint name="j1" value="0"/>
+        <joint name="j2" value="1.283"/>
+        <joint name="j3" value="0.646"/>
+        <joint name="j4" value="1.213"/>
+    </group_state>
+    <group_state name="depositar" group="brazo">
+        <joint name="j1" value="0"/>
+        <joint name="j2" value="-0.115"/>
+        <joint name="j3" value="0.737"/>
+        <joint name="j4" value="0.949"/>
+    </group_state>
+    <group_state name="plegado" group="brazo">
+        <joint name="j1" value="-1.5708"/>
+        <joint name="j2" value="0"/>
+        <joint name="j3" value="3.1415"/>
+        <joint name="j4" value="-1.5708"/>
+    </group_state>
+    <group_state name="abierta" group="garra">
+        <joint name="dedo_1_joint" value="0.26"/>
+        <joint name="dedo_2_joint" value="0.26"/>
+        <joint name="dedo_3_joint" value="0.26"/>
+    </group_state>
+    <group_state name="cerrada" group="garra">
+        <joint name="dedo_1_joint" value="0"/>
+        <joint name="dedo_2_joint" value="0"/>
+        <joint name="dedo_3_joint" value="0"/>
+    </group_state>
+
+    <end_effector name="garra" parent_link="garra_link" group="garra" parent_group="brazo"/>
+
+    <!-- Las ruedas no las mueve MoveIt (las mueve el diff_drive_controller) -->
+    <passive_joint name="rueda_izq_joint"/>
+    <passive_joint name="rueda_der_joint"/>
+
+    <!-- Pares de links que no se revisan: salen del collisions_updater del Setup Assistant
+         (20000 muestras: Adjacent = vecinos, Never = nunca chocan, Default = chocan en la pose cero) -->
+    <disable_collisions link1="a01_pedestal" link2="a03_1_horquilla_motor" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="a03_2_horquilla_apoyo" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="a06_tubo_eslabon1" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="a07_soporte_codo" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="a09_tubo_eslabon2" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="a10_soporte_muneca" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="actuador_j2_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="actuador_j3_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="base_link" reason="Adjacent"/>
+    <disable_collisions link1="a01_pedestal" link2="brazo_giro_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="camara_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="eslabon2_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="r02_tapa" reason="Default"/>
+    <disable_collisions link1="a01_pedestal" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="a01_pedestal" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="a03_2_horquilla_apoyo" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="a06_tubo_eslabon1" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="a07_soporte_codo" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="a09_tubo_eslabon2" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="a10_soporte_muneca" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="actuador_j2_link" reason="Default"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="actuador_j3_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="actuador_j4_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="base_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="brazo_giro_link" reason="Adjacent"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="camara_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="eslabon2_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="g01_cuerpo_palma" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="r02_tapa" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="a03_1_horquilla_motor" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="a06_tubo_eslabon1" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="a07_soporte_codo" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="a09_tubo_eslabon2" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="a10_soporte_muneca" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="actuador_j2_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="actuador_j3_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="actuador_j4_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="base_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="brazo_giro_link" reason="Adjacent"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="camara_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="eslabon2_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="g01_cuerpo_palma" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="r02_tapa" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="a03_2_horquilla_apoyo" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="a07_soporte_codo" reason="Default"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="a09_tubo_eslabon2" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="a10_soporte_muneca" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="actuador_j2_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="actuador_j3_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="actuador_j4_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="base_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="brazo_giro_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="camara_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="dedo_3_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="eslabon1_link" reason="Adjacent"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="eslabon2_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="g01_cuerpo_palma" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="a06_tubo_eslabon1" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="a09_tubo_eslabon2" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="a10_soporte_muneca" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="actuador_j2_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="actuador_j3_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="actuador_j4_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="base_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="brazo_giro_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="camara_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="dedo_3_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="eslabon1_link" reason="Adjacent"/>
+    <disable_collisions link1="a07_soporte_codo" link2="eslabon2_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="g01_cuerpo_palma" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="a07_soporte_codo" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="a10_soporte_muneca" reason="Default"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="actuador_j2_link" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="actuador_j3_link" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="actuador_j4_link" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="brazo_giro_link" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="dedo_3_link" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="eslabon2_link" reason="Adjacent"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="g01_cuerpo_palma" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="a09_tubo_eslabon2" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="actuador_j2_link" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="actuador_j3_link" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="actuador_j4_link" reason="Default"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="brazo_giro_link" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="dedo_3_link" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="eslabon2_link" reason="Adjacent"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="a10_soporte_muneca" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="actuador_j3_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="actuador_j4_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="base_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="brazo_giro_link" reason="Adjacent"/>
+    <disable_collisions link1="actuador_j2_link" link2="camara_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="dedo_3_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="eslabon2_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="g01_cuerpo_palma" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="r02_tapa" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="actuador_j2_link" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="actuador_j4_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="base_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="brazo_giro_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="camara_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="dedo_3_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="eslabon1_link" reason="Adjacent"/>
+    <disable_collisions link1="actuador_j3_link" link2="g01_cuerpo_palma" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="actuador_j3_link" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="actuador_j4_link" link2="brazo_giro_link" reason="Never"/>
+    <disable_collisions link1="actuador_j4_link" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="actuador_j4_link" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="actuador_j4_link" link2="dedo_3_link" reason="Never"/>
+    <disable_collisions link1="actuador_j4_link" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="actuador_j4_link" link2="eslabon2_link" reason="Adjacent"/>
+    <disable_collisions link1="actuador_j4_link" link2="g01_cuerpo_palma" reason="Never"/>
+    <disable_collisions link1="actuador_j4_link" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="actuador_j4_link" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="actuador_j4_link" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="actuador_j4_link" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="base_link" link2="brazo_giro_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="camara_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="base_link" link2="lidar3d_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="r02_tapa" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="r07_espuma_parachoques_del" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="r07_espuma_parachoques_tras" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="r09_guardabarros_der" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="r09_guardabarros_izq" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="r10_mastil" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="r14_soporte_lidar2d" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="rodachin_del_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="rodachin_tras_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="rueda_der_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="rueda_izq_link" reason="Adjacent"/>
+    <disable_collisions link1="brazo_giro_link" link2="camara_link" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="dedo_1_link" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="dedo_2_link" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="eslabon1_link" reason="Adjacent"/>
+    <disable_collisions link1="brazo_giro_link" link2="eslabon2_link" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="r02_tapa" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="brazo_giro_link" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="eslabon2_link" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="r02_tapa" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="camara_link" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="dedo_1_link" link2="dedo_2_link" reason="Adjacent"/>
+    <disable_collisions link1="dedo_1_link" link2="dedo_3_link" reason="Adjacent"/>
+    <disable_collisions link1="dedo_1_link" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="dedo_1_link" link2="eslabon2_link" reason="Adjacent"/>
+    <disable_collisions link1="dedo_1_link" link2="g01_cuerpo_palma" reason="Adjacent"/>
+    <disable_collisions link1="dedo_1_link" link2="g04_yema_1" reason="Adjacent"/>
+    <disable_collisions link1="dedo_1_link" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="dedo_1_link" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="dedo_1_link" link2="g09_almohadilla" reason="Adjacent"/>
+    <disable_collisions link1="dedo_2_link" link2="dedo_3_link" reason="Adjacent"/>
+    <disable_collisions link1="dedo_2_link" link2="eslabon1_link" reason="Never"/>
+    <disable_collisions link1="dedo_2_link" link2="eslabon2_link" reason="Adjacent"/>
+    <disable_collisions link1="dedo_2_link" link2="g01_cuerpo_palma" reason="Adjacent"/>
+    <disable_collisions link1="dedo_2_link" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="dedo_2_link" link2="g04_yema_2" reason="Adjacent"/>
+    <disable_collisions link1="dedo_2_link" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="dedo_2_link" link2="g09_almohadilla" reason="Adjacent"/>
+    <disable_collisions link1="dedo_2_link" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="dedo_2_link" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="dedo_3_link" link2="eslabon2_link" reason="Adjacent"/>
+    <disable_collisions link1="dedo_3_link" link2="g01_cuerpo_palma" reason="Adjacent"/>
+    <disable_collisions link1="dedo_3_link" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="dedo_3_link" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="dedo_3_link" link2="g04_yema_3" reason="Adjacent"/>
+    <disable_collisions link1="dedo_3_link" link2="g09_almohadilla" reason="Adjacent"/>
+    <disable_collisions link1="dedo_3_link" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="eslabon2_link" reason="Adjacent"/>
+    <disable_collisions link1="eslabon1_link" link2="g01_cuerpo_palma" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="r02_tapa" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="eslabon1_link" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="eslabon2_link" link2="g01_cuerpo_palma" reason="Adjacent"/>
+    <disable_collisions link1="eslabon2_link" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="eslabon2_link" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="eslabon2_link" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="eslabon2_link" link2="g09_almohadilla" reason="Adjacent"/>
+    <disable_collisions link1="eslabon2_link" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="eslabon2_link" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="eslabon2_link" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="eslabon2_link" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="eslabon2_link" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="eslabon2_link" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="g01_cuerpo_palma" link2="g04_yema_1" reason="Never"/>
+    <disable_collisions link1="g01_cuerpo_palma" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="g01_cuerpo_palma" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="g01_cuerpo_palma" link2="g09_almohadilla" reason="Adjacent"/>
+    <disable_collisions link1="g04_yema_1" link2="g04_yema_2" reason="Never"/>
+    <disable_collisions link1="g04_yema_1" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="g04_yema_1" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="g04_yema_2" link2="g04_yema_3" reason="Never"/>
+    <disable_collisions link1="g04_yema_2" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="g04_yema_2" link2="lidar3d_link" reason="Never"/>
+    <disable_collisions link1="g04_yema_2" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="g04_yema_2" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="g04_yema_3" link2="g09_almohadilla" reason="Never"/>
+    <disable_collisions link1="g04_yema_3" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="r02_tapa" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="lidar3d_link" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="r02_tapa" link2="r07_espuma_parachoques_del" reason="Never"/>
+    <disable_collisions link1="r02_tapa" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="r02_tapa" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="r02_tapa" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="r02_tapa" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="r02_tapa" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="r02_tapa" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="r02_tapa" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="r02_tapa" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="r02_tapa" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_del" link2="r07_espuma_parachoques_tras" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_del" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_del" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_del" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_del" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_del" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_del" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_del" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_del" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_tras" link2="r09_guardabarros_der" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_tras" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_tras" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_tras" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_tras" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_tras" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_tras" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="r07_espuma_parachoques_tras" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_der" link2="r09_guardabarros_izq" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_der" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_der" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_der" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_der" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_der" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_der" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_izq" link2="r10_mastil" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_izq" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_izq" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_izq" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_izq" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="r09_guardabarros_izq" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="r10_mastil" link2="r14_soporte_lidar2d" reason="Never"/>
+    <disable_collisions link1="r10_mastil" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="r10_mastil" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="r10_mastil" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="r10_mastil" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="r14_soporte_lidar2d" link2="rodachin_del_link" reason="Never"/>
+    <disable_collisions link1="r14_soporte_lidar2d" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="r14_soporte_lidar2d" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="r14_soporte_lidar2d" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="rodachin_del_link" link2="rodachin_tras_link" reason="Never"/>
+    <disable_collisions link1="rodachin_del_link" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="rodachin_del_link" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="rodachin_tras_link" link2="rueda_der_link" reason="Never"/>
+    <disable_collisions link1="rodachin_tras_link" link2="rueda_izq_link" reason="Never"/>
+    <disable_collisions link1="rueda_der_link" link2="rueda_izq_link" reason="Never"/>
+    <!-- A mano: el actuador de J3 mueve el eslabon 2; con J3 muy doblado (transportar) las cajas de colision se tocan -->
+    <disable_collisions link1="actuador_j3_link" link2="eslabon2_link" reason="Adjacent"/>
+</robot>
