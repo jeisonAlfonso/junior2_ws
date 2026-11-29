@@ -66,5 +66,22 @@
         </camera>
       </sensor>
     </gazebo>
+    <!-- Barrera S1 (hay un balon listo en la camara). En la simulacion es una camara logica en el
+         techo del tunel que mira hacia abajo y dice que modelo tiene debajo: asi el lanzador sabe
+         cual balon empujar. -->
+    <gazebo reference="torreta_link">
+      <sensor name="barrera_s1" type="logical_camera">
+        <pose>0 0 0.32 0 1.5708 0</pose>
+        <topic>canasta/barrera_s1</topic>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <logical_camera>
+          <near>0.02</near>
+          <far>0.30</far>
+          <horizontal_fov>1.8</horizontal_fov>
+          <aspect_ratio>1.0</aspect_ratio>
+        </logical_camera>
+      </sensor>
+    </gazebo>
   </xacro:macro>
 </robot>

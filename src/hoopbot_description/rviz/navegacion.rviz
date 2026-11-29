@@ -1,0 +1,120 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+  - Class: nav2_rviz_plugins/Navigation 2
+    Name: Navigation 2
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: false
+      Cell Size: 1
+      Plane Cell Count: 30
+    - Class: rviz_default_plugins/Map
+      Name: Mapa
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Color Scheme: map
+      Alpha: 1
+    - Class: rviz_default_plugins/Map
+      Name: Costmap global
+      Enabled: true
+      Topic:
+        Value: /global_costmap/costmap
+        Reliability Policy: Reliable
+      Color Scheme: costmap
+      Alpha: 0.35
+    - Class: rviz_default_plugins/Map
+      Name: Costmap local
+      Enabled: true
+      Topic:
+        Value: /local_costmap/costmap
+        Reliability Policy: Reliable
+      Color Scheme: costmap
+      Alpha: 0.6
+    - Class: rviz_default_plugins/Path
+      Name: Ruta global
+      Enabled: true
+      Topic:
+        Value: /plan
+      Color: 0; 120; 255
+      Line Style: Billboards
+      Line Width: 0.06
+    - Class: rviz_default_plugins/Path
+      Name: Ruta local
+      Enabled: true
+      Topic:
+        Value: /local_plan
+      Color: 0; 220; 80
+      Line Style: Billboards
+      Line Width: 0.05
+    - Class: rviz_default_plugins/RobotModel
+      Name: HoopBot
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/RobotModel
+      Name: Canasta
+      Enabled: true
+      TF Prefix: canasta
+      Description Source: Topic
+      Description Topic:
+        Value: /canasta/robot_description
+    - Class: rviz_default_plugins/LaserScan
+      Name: Mid-360 aplanado
+      Enabled: true
+      Topic:
+        Value: /scan_360
+        Reliability Policy: Best Effort
+      Size (m): 0.06
+      Color Transformer: FlatColor
+      Color: 255; 220; 0
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR 2D
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+      Size (m): 0.05
+      Color Transformer: FlatColor
+      Color: 255; 50; 50
+    - Class: rviz_default_plugins/PoseArray
+      Name: AMCL
+      Enabled: true
+      Topic:
+        Value: /particle_cloud
+        Reliability Policy: Best Effort
+      Color: 0; 180; 0
+      Arrow Length: 0.2
+    - Class: rviz_default_plugins/Polygon
+      Name: Huella
+      Enabled: true
+      Topic:
+        Value: /local_costmap/published_footprint
+      Color: 0; 255; 0
+  Global Options:
+    Fixed Frame: map
+    Background Color: 48; 48; 48
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 30
+      X: 4.0
+      Y: 0.0

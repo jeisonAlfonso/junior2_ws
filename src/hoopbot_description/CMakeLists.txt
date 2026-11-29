@@ -17,8 +17,18 @@ install(
         rviz
         worlds
         models
+        maps
     DESTINATION
         share/${PROJECT_NAME}/
+)
+
+# Nodos en Python (ros2 run hoopbot_description <nombre>.py)
+install(
+    PROGRAMS
+        scripts/lanzador.py
+        scripts/ciclo_demo.py
+    DESTINATION
+        lib/${PROJECT_NAME}
 )
 
 # Para que Gazebo encuentre las mallas (package://) y los modelos de la cancha

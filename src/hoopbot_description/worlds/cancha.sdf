@@ -14,6 +14,9 @@
       <render_engine>ogre2</render_engine>
     </plugin>
     <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <!-- Para el pase de la canasta (15.6): un nodo le da al balon la velocidad de salida con un empujon -->
+    <plugin filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench"/>
+    <plugin filename="gz-sim-logical-camera-system" name="gz::sim::systems::LogicalCamera"/>
 
     <gravity>0 0 -9.81</gravity>
     <scene>

@@ -106,12 +106,24 @@ def generate_launch_description():
                   parameters=[{'config_file': os.path.join(share, 'config', 'puente_gz.yaml'),
                                'use_sim_time': True}])
 
+    # El Mid-360 aplanado a un LaserScan de 360 grados (/scan_360) para SLAM y Nav2. Solo toma
+    # los puntos entre 0,25 y 2,5 m de alto: asi no ve el piso ni los balones, y deja por fuera
+    # el propio robot (alcance minimo de 0,7 m, el brazo queda mas cerca).
+    scan_360 = Node(package='pointcloud_to_laserscan', executable='pointcloud_to_laserscan_node',
+                    name='scan_360', output='screen',
+                    remappings=[('cloud_in', '/lidar3d/points'), ('scan', '/scan_360')],
+                    parameters=[{'use_sim_time': True, 'target_frame': 'base_footprint',
+                                 'min_height': 0.25, 'max_height': 2.5,
+                                 'angle_min': -3.14159, 'angle_max': 3.14159,
+                                 'angle_increment': 0.00698, 'scan_time': 0.1,
+                                 'range_min': 0.7, 'range_max': 40.0, 'use_inf': True}])
+
     rviz = Node(package='rviz2', executable='rviz2', output='screen',
                 condition=IfCondition(LaunchConfiguration('rviz')),
                 arguments=['-d', os.path.join(share, 'rviz', 'gazebo.rviz')],
                 parameters=[{'use_sim_time': True}])
 
     return LaunchDescription(args + recursos + [
-        gazebo, rsp, spawn, controladores, puente,
+        gazebo, rsp, spawn, controladores, puente, scan_360,
         rsp_canasta, spawn_canasta, tf_canasta, rviz,
     ])

@@ -1,0 +1,16 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: hoopbot_description
+    relative_path: urdf/hoopbot.urdf.xacro
+  srdf:
+    relative_path: config/hoopbot.srdf
+  package_settings:
+    author_name: jeisonubuntu
+    author_email: jeisoncam123@hotmail.com
+    generated_timestamp: 1795955000
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

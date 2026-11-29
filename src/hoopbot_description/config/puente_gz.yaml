@@ -78,3 +78,16 @@
   ros_type_name: sensor_msgs/msg/CameraInfo
   gz_type_name: gz.msgs.CameraInfo
   direction: GZ_TO_ROS
+
+# Pase de la canasta (seccion 15.6). En la simulacion los volantes no tocan el balon: la barrera
+# S1 (camara logica) dice que balon esta en la camara y el lanzador le da la velocidad de salida.
+- ros_topic_name: canasta/barrera_s1
+  gz_topic_name: canasta/barrera_s1
+  ros_type_name: ros_gz_interfaces/msg/LogicalCameraImage
+  gz_type_name: gz.msgs.LogicalCameraImage
+  direction: GZ_TO_ROS
+- ros_topic_name: mundo/empujon
+  gz_topic_name: /world/cancha/wrench
+  ros_type_name: ros_gz_interfaces/msg/EntityWrench
+  gz_type_name: gz.msgs.EntityWrench
+  direction: ROS_TO_GZ
